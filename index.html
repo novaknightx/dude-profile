@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Dude Aravind — AI Engineer, Automations, Web Dev &amp; Digital Marketing</title>
-  <meta name="description" content="Dark minimalist editorial portfolio of Dude Aravind — AI Engineer, Automation Builder, Web Developer, and Digital Marketer." />
+  <meta name="description" content="Interactive dark minimalist editorial portfolio of Dude Aravind — AI Engineer, Automation Builder, Web Developer, and Digital Marketer." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -12,6 +12,9 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <!-- Mouse-reactive interactive background canvas -->
+  <canvas id="bgCanvas" class="bg-canvas" aria-hidden="true"></canvas>
+
   <!-- Top Hairline Navigation -->
   <header class="topbar" id="top">
     <div class="frame topbar-inner">
@@ -52,22 +55,42 @@
     <!-- Editorial Hero Grid -->
     <section class="frame hero-grid">
       <div class="hero-left reveal">
-        <p class="mono-label">00 / AI ENGINEER &amp; DIGITAL MARKETER</p>
+        <div class="hero-top-row">
+          <p class="mono-label">00 / AI ENGINEER &amp; DIGITAL MARKETER</p>
+
+          <!-- Rotating Concentric Typography Ring (Content Architecture inspo) -->
+          <div class="concentric-ring" id="concentricRing" aria-hidden="true">
+            <svg viewBox="0 0 120 120" class="ring-svg">
+              <defs>
+                <path id="ringPath" d="M 60, 60 m -44, 0 a 44,44 0 1,1 88,0 a 44,44 0 1,1 -88,0" />
+              </defs>
+              <circle cx="60" cy="60" r="28" class="ring-inner" />
+              <text class="ring-text">
+                <textPath href="#ringPath" startOffset="0%">
+                  AI SYSTEMS • AUTOMATIONS • WEB DEV • GROWTH •
+                </textPath>
+              </text>
+            </svg>
+            <span class="ring-center">DPL</span>
+          </div>
+        </div>
+
         <h1 class="hero-title" data-scramble>
           TURNING<br />
           COMPLEXITY<br />
           INTO CLARITY.
         </h1>
+
         <p class="hero-sub">
           I build <strong>AI systems</strong>, <strong>workflow automations</strong>, <strong>modern websites</strong>, and <strong>digital growth engines</strong> for founders and businesses that want measurable results—without the bloat.
         </p>
 
         <div class="hero-actions">
-          <a href="https://wa.me/917287844929?text=Hi%20Aravind%2C%20I%20viewed%20your%20portfolio%20and%20want%20to%20discuss%20a%20project." target="_blank" rel="noopener" class="btn-solid">
+          <a href="https://wa.me/917287844929?text=Hi%20Aravind%2C%20I%20viewed%20your%20portfolio%20and%20want%20to%20discuss%20a%20project." target="_blank" rel="noopener" class="btn-solid magnetic">
             <span>START A PROJECT</span>
             <span>↗</span>
           </a>
-          <a href="#work" class="btn-outline">
+          <a href="#work" class="btn-outline magnetic">
             <span>SELECTED WORK</span>
             <span>↓</span>
           </a>
@@ -76,11 +99,13 @@
 
       <div class="hero-right reveal">
         <div class="portrait-frame">
-          <img src="dude.jpg" alt="Dude Aravind" class="portrait-img" />
+          <!-- Dark Mode Outfit (DPL Black Hoodie) & Light Mode Outfit (Bone Minimal Tee) -->
+          <img src="dude-dark.jpg" alt="Dude Aravind — Dark Studio" class="portrait-img portrait-dark" />
+          <img src="dude-light.jpg" alt="Dude Aravind — Light Studio" class="portrait-img portrait-light" />
         </div>
         <div class="portrait-meta">
           <span>INDIA — REMOTE WORLDWIDE</span>
-          <span>@ARAVIND.DND</span>
+          <span id="outfitIndicator">MODE: DARK / DPL HOODIE</span>
         </div>
       </div>
     </section>
@@ -93,39 +118,71 @@
       <div class="strip-cell"><span>04</span>DIGITAL MARKETING</div>
     </section>
 
-    <!-- Services -->
+    <!-- Services (Interactive Accordion Cards — Fine Acts inspo) -->
     <section id="services" class="frame section-block">
       <div class="section-header reveal">
-        <span class="mono-label">01 / CAPABILITIES</span>
+        <span class="mono-label">01 / CAPABILITIES — CLICK ANY CARD TO INSPECT</span>
         <h2>WHAT I BUILD FOR CLIENTS</h2>
       </div>
 
       <div class="services-grid">
-        <article class="service-cell reveal">
-          <span class="cell-index">01.</span>
-          <h3>AI ENGINEERING</h3>
+        <article class="service-cell reveal" tabindex="0">
+          <div class="service-head">
+            <span class="cell-index">01.</span>
+            <span class="expand-icon">+</span>
+          </div>
+          <h3 data-scramble>AI ENGINEERING</h3>
           <p>Local and cloud LLM workflows, intelligent assistants, and hybrid RAG pipelines built for privacy and real-world speed.</p>
+          <div class="service-extra">
+            <span>• Ollama &amp; Local LLM Controllers</span>
+            <span>• Custom Chatbots &amp; RAG Search</span>
+            <span>• Python ML &amp; Intent Routing</span>
+          </div>
           <span class="cell-meta">PYTHON • OLLAMA • RAG</span>
         </article>
 
-        <article class="service-cell reveal">
-          <span class="cell-index">02.</span>
-          <h3>AUTOMATIONS</h3>
+        <article class="service-cell reveal" tabindex="0">
+          <div class="service-head">
+            <span class="cell-index">02.</span>
+            <span class="expand-icon">+</span>
+          </div>
+          <h3 data-scramble>AUTOMATIONS</h3>
           <p>Rule-based workflows, DM &amp; WhatsApp lead capture, and custom automation tools that remove repetitive manual work.</p>
+          <div class="service-extra">
+            <span>• WhatsApp &amp; IG Lead Routing</span>
+            <span>• Visual Workflow Builders</span>
+            <span>• API &amp; Webhook Triggers</span>
+          </div>
           <span class="cell-meta">WORKFLOWS • TRIGGERS • APIS</span>
         </article>
 
-        <article class="service-cell reveal">
-          <span class="cell-index">03.</span>
-          <h3>WEB DEVELOPMENT</h3>
+        <article class="service-cell reveal" tabindex="0">
+          <div class="service-head">
+            <span class="cell-index">03.</span>
+            <span class="expand-icon">+</span>
+          </div>
+          <h3 data-scramble>WEB DEVELOPMENT</h3>
           <p>Minimal, fast, editorial-grade websites, landing pages, and PWAs engineered to elevate brand trust and convert traffic.</p>
+          <div class="service-extra">
+            <span>• Custom Editorial &amp; Studio Sites</span>
+            <span>• Interactive UI &amp; Micro-Motion</span>
+            <span>• PWAs &amp; High-Speed Hosting</span>
+          </div>
           <span class="cell-meta">HTML/CSS/JS • PWA • UI</span>
         </article>
 
-        <article class="service-cell reveal">
-          <span class="cell-index">04.</span>
-          <h3>DIGITAL MARKETING</h3>
+        <article class="service-cell reveal" tabindex="0">
+          <div class="service-head">
+            <span class="cell-index">04.</span>
+            <span class="expand-icon">+</span>
+          </div>
+          <h3 data-scramble>DIGITAL MARKETING</h3>
           <p>High-retention Reels, carousel systems, profile funnels, and SEO-driven messaging that turn attention into inquiries.</p>
+          <div class="service-extra">
+            <span>• Hook-Driven Reels &amp; Carousels</span>
+            <span>• Profile &amp; Bio Conversion Audits</span>
+            <span>• SEO &amp; Competitor Strategy</span>
+          </div>
           <span class="cell-meta">REELS • SEO • FUNNELS</span>
         </article>
       </div>
@@ -152,7 +209,7 @@
             <li>1-tap WhatsApp &amp; email lead flow</li>
             <li>SEO meta setup &amp; live deployment</li>
           </ul>
-          <button type="button" class="btn-outline package-cta" data-select-service="Website Development">
+          <button type="button" class="btn-outline package-cta magnetic" data-select-service="Website Development">
             <span>START WEBSITE</span>
             <span>↗</span>
           </button>
@@ -171,7 +228,7 @@
             <li>Rule-based APIs &amp; task triggers</li>
             <li>Clean handoff &amp; documentation</li>
           </ul>
-          <button type="button" class="btn-outline package-cta" data-select-service="AI & Automation">
+          <button type="button" class="btn-outline package-cta magnetic" data-select-service="AI & Automation">
             <span>BUILD AUTOMATION</span>
             <span>↗</span>
           </button>
@@ -190,7 +247,7 @@
             <li>Instagram profile &amp; bio optimization</li>
             <li>Hashtag &amp; competitor strategy</li>
           </ul>
-          <button type="button" class="btn-outline package-cta" data-select-service="Digital Marketing">
+          <button type="button" class="btn-outline package-cta magnetic" data-select-service="Digital Marketing">
             <span>GROW MY PAGE</span>
             <span>↗</span>
           </button>
@@ -280,7 +337,7 @@
       </div>
     </section>
 
-    <!-- About & Stack -->
+    <!-- About & Interactive IDE / Stack Showcase (Content Architecture + Ethiack inspo) -->
     <section id="about" class="frame about-grid">
       <div class="about-left reveal">
         <span class="mono-label">04 / PROFILE</span>
@@ -291,16 +348,33 @@
         <p>
           Most developers ignore distribution, and most marketers can't build systems. I combine both—shipping clean digital products and the content funnels that bring them customers.
         </p>
-      </div>
 
-      <div class="about-right reveal">
-        <span class="mono-label">TOOLKIT &amp; STACK</span>
         <div class="stack-table">
           <div class="stack-row"><span>AI / ML</span><span>Python, Ollama, Local LLMs, RAG</span></div>
           <div class="stack-row"><span>WEB</span><span>HTML5, CSS3, JavaScript, PWAs</span></div>
           <div class="stack-row"><span>MOBILE / IOT</span><span>Kotlin, Jetpack Compose, ESP32</span></div>
           <div class="stack-row"><span>GROWTH</span><span>Reels, Carousels, SEO, Lead Funnels</span></div>
-          <div class="stack-row"><span>WORKFLOW</span><span>Git, GitHub, Automation Systems</span></div>
+        </div>
+      </div>
+
+      <div class="about-right reveal">
+        <span class="mono-label">LIVE SYSTEM ARCHITECTURE</span>
+
+        <div class="ide-box">
+          <div class="ide-tabs" role="tablist">
+            <button type="button" class="ide-tab active" data-ide="ai">ai_agent.py</button>
+            <button type="button" class="ide-tab" data-ide="auto">workflow.js</button>
+            <button type="button" class="ide-tab" data-ide="growth">growth.json</button>
+          </div>
+          <pre class="ide-code" id="ideCode"><code># Local Privacy-First AI Pipeline
+from cognicore import IntentRouter, HybridMemory
+
+router = IntentRouter(model="ollama/llama3")
+memory = HybridMemory(bm25=True, dense=True)
+
+def handle_query(prompt: str) -> str:
+    ctx = memory.retrieve(prompt, top_k=5)
+    return router.generate(prompt, context=ctx)</code></pre>
         </div>
       </div>
     </section>
@@ -353,11 +427,11 @@
         </div>
 
         <div class="form-btns">
-          <button type="submit" class="btn-solid">
+          <button type="submit" class="btn-solid magnetic">
             <span>SEND ON WHATSAPP</span>
             <span>↗</span>
           </button>
-          <button type="button" id="emailBtn" class="btn-outline">
+          <button type="button" id="emailBtn" class="btn-outline magnetic">
             <span>SEND EMAIL</span>
             <span>↗</span>
           </button>
@@ -365,6 +439,12 @@
       </form>
     </section>
   </main>
+
+  <!-- Live Console.log Telemetry Strip (Ethiack inspo) -->
+  <div class="frame console-strip" aria-live="polite">
+    <span class="console-tag">CONSOLE.LOG</span>
+    <span id="consoleLog">[INIT] portfolio_v3 mounted · theme="dark" · press Ctrl+K for CLI</span>
+  </div>
 
   <footer class="frame footer">
     <span>&copy; 2026 DUDE ARAVIND</span>

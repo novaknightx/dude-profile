@@ -1,4 +1,11 @@
 document.addEventListener('DOMContentLoaded', () => {
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const consoleLog = document.getElementById('consoleLog');
+
+  function logEvent(msg) {
+    if (consoleLog) consoleLog.textContent = msg;
+  }
+
   // Mobile menu
   const menuToggle = document.getElementById('menuToggle');
   const navLinks = document.getElementById('navLinks');
@@ -25,6 +32,7 @@ document.addEventListener('DOMContentLoaded', () => {
       filterBtns.forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
       const filter = btn.dataset.filter;
+      logEvent(`[FILTER] work.category("${filter}")`);
 
       workRows.forEach(row => {
         const categories = (row.dataset.category || '').split(' ');
@@ -34,6 +42,42 @@ document.addEventListener('DOMContentLoaded', () => {
           row.classList.add('hidden');
         }
       });
+    });
+  });
+
+  // Expandable Service Accordion Cards
+  document.querySelectorAll('.service-cell').forEach(card => {
+    const toggle = () => {
+      const expanded = card.classList.toggle('expanded');
+      const title = card.querySelector('h3')?.textContent || 'service';
+      logEvent(`[CAPABILITY] ${expanded ? 'expanded' : 'collapsed'}("${title}")`);
+    };
+    card.addEventListener('click', toggle);
+    card.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        toggle();
+      }
+    });
+  });
+
+  // Interactive IDE Code Switcher
+  const ideSnippets = {
+    ai: `# Local Privacy-First AI Pipeline\nfrom cognicore import IntentRouter, HybridMemory\n\nrouter = IntentRouter(model="ollama/llama3")\nmemory = HybridMemory(bm25=True, dense=True)\n\ndef handle_query(prompt: str) -> str:\n    ctx = memory.retrieve(prompt, top_k=5)\n    return router.generate(prompt, context=ctx)`,
+    auto: `// Event-Driven Lead & Workflow Automation\nexport async function onLeadCaptured(lead) {\n  const intent = await classifyIntent(lead.message);\n  await routeToWhatsApp({ name: lead.name, intent });\n  return { status: "automated", latencyMs: 140 };\n}`,
+    growth: `{\n  "brand": "@aravind.dnd",\n  "funnel": ["Hook Reel (0-3s)", "Saveable Carousel", "DM Keyword"],\n  "goal": "Convert organic attention into booked projects",\n  "stack": ["SEO", "Motion Edits", "AI Content Ops"]\n}`
+  };
+
+  const ideCode = document.getElementById('ideCode');
+  document.querySelectorAll('.ide-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.ide-tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      const key = tab.dataset.ide;
+      if (ideCode && ideSnippets[key]) {
+        ideCode.querySelector('code').textContent = ideSnippets[key];
+        logEvent(`[IDE] opened("${tab.textContent.trim()}")`);
+      }
     });
   });
 
@@ -63,10 +107,11 @@ document.addEventListener('DOMContentLoaded', () => {
       chips.forEach(c => c.classList.remove('active'));
       chip.classList.add('active');
       selectedService = chip.dataset.service || 'Project Inquiry';
+      logEvent(`[BRIEF] service="${selectedService}"`);
     });
   });
 
-  // Package CTAs pre-select the corresponding service chip and scroll to contact
+  // Package CTAs pre-select service chip & scroll
   const packageCtas = document.querySelectorAll('.package-cta');
   const contactSection = document.getElementById('contact');
 
@@ -78,9 +123,8 @@ document.addEventListener('DOMContentLoaded', () => {
         c.classList.toggle('active', match);
         if (match) selectedService = targetService;
       });
-      if (contactSection) {
-        contactSection.scrollIntoView({ behavior: 'smooth' });
-      }
+      logEvent(`[PACKAGE] selected("${targetService}")`);
+      if (contactSection) contactSection.scrollIntoView({ behavior: 'smooth' });
       setTimeout(() => document.getElementById('clientName')?.focus(), 450);
     });
   });
@@ -95,39 +139,39 @@ document.addEventListener('DOMContentLoaded', () => {
     return `${intro} ${body}`;
   }
 
-  const inquiryForm = document.getElementById('inquiryForm');
-  if (inquiryForm) {
-    inquiryForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const text = encodeURIComponent(buildMessage());
-      window.open(`https://wa.me/917287844929?text=${text}`, '_blank', 'noopener');
-    });
-  }
+  document.getElementById('inquiryForm')?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const text = encodeURIComponent(buildMessage());
+    logEvent(`[DISPATCH] whatsapp_brief("${selectedService}")`);
+    window.open(`https://wa.me/917287844929?text=${text}`, '_blank', 'noopener');
+  });
 
-  const emailBtn = document.getElementById('emailBtn');
-  if (emailBtn) {
-    emailBtn.addEventListener('click', () => {
-      const subject = encodeURIComponent(`Project Inquiry: ${selectedService}`);
-      const body = encodeURIComponent(buildMessage());
-      window.location.href = `mailto:dudearavindsunny@gmail.com?subject=${subject}&body=${body}`;
-    });
-  }
+  document.getElementById('emailBtn')?.addEventListener('click', () => {
+    const subject = encodeURIComponent(`Project Inquiry: ${selectedService}`);
+    const body = encodeURIComponent(buildMessage());
+    logEvent(`[DISPATCH] email_brief("${selectedService}")`);
+    window.location.href = `mailto:dudearavindsunny@gmail.com?subject=${subject}&body=${body}`;
+  });
 
   // Live Cursor Coordinates & IST Clock
   const cursorCoords = document.getElementById('cursorCoords');
-  if (cursorCoords) {
-    window.addEventListener('mousemove', (e) => {
-      const x = String(Math.round(e.clientX)).padStart(4, '0');
-      const y = String(Math.round(e.clientY)).padStart(4, '0');
+  let mouseX = -999;
+  let mouseY = -999;
+
+  window.addEventListener('mousemove', (e) => {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+    if (cursorCoords) {
+      const x = String(Math.round(mouseX)).padStart(4, '0');
+      const y = String(Math.round(mouseY)).padStart(4, '0');
       cursorCoords.textContent = `X:${x} Y:${y}`;
-    }, { passive: true });
-  }
+    }
+  }, { passive: true });
 
   const istClock = document.getElementById('istClock');
   function updateClock() {
     if (!istClock) return;
-    const now = new Date();
-    const formatted = now.toLocaleTimeString('en-IN', {
+    const formatted = new Date().toLocaleTimeString('en-IN', {
       timeZone: 'Asia/Kolkata',
       hour12: false,
       hour: '2-digit',
@@ -139,16 +183,22 @@ document.addEventListener('DOMContentLoaded', () => {
   updateClock();
   setInterval(updateClock, 1000);
 
-  // Dark / Paper Editorial Theme Toggle
+  // Dark / Paper Editorial Theme Toggle (switches outfit portrait too!)
   const themeToggle = document.getElementById('themeToggle');
   const themeLabel = document.getElementById('themeLabel');
+  const outfitIndicator = document.getElementById('outfitIndicator');
+
   function setTheme(mode) {
     if (mode === 'paper') {
       document.documentElement.setAttribute('data-theme', 'paper');
       if (themeLabel) themeLabel.textContent = 'DARK';
+      if (outfitIndicator) outfitIndicator.textContent = 'MODE: PAPER / BONE TEE';
+      logEvent('[THEME] mode="paper" · outfit="bone_minimal_tee"');
     } else {
       document.documentElement.removeAttribute('data-theme');
       if (themeLabel) themeLabel.textContent = 'PAPER';
+      if (outfitIndicator) outfitIndicator.textContent = 'MODE: DARK / DPL HOODIE';
+      logEvent('[THEME] mode="dark" · outfit="dpl_black_hoodie"');
     }
     try { localStorage.setItem('dude-theme', mode); } catch (_) {}
   }
@@ -158,15 +208,12 @@ document.addEventListener('DOMContentLoaded', () => {
     if (savedTheme === 'paper') setTheme('paper');
   } catch (_) {}
 
-  if (themeToggle) {
-    themeToggle.addEventListener('click', () => {
-      const isPaper = document.documentElement.getAttribute('data-theme') === 'paper';
-      setTheme(isPaper ? 'dark' : 'paper');
-    });
-  }
+  themeToggle?.addEventListener('click', () => {
+    const isPaper = document.documentElement.getAttribute('data-theme') === 'paper';
+    setTheme(isPaper ? 'dark' : 'paper');
+  });
 
   // Character-Scramble Kinetic Text
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const scrambleChars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/_#';
 
   function scrambleElement(el) {
@@ -205,11 +252,66 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   document.querySelectorAll('[data-scramble]').forEach(el => {
-    if (el.tagName === 'H1') {
-      setTimeout(() => scrambleElement(el), 180);
-    }
-    el.addEventListener('mouseenter', () => scrambleElement(el));
+    if (el.tagName === 'H1') setTimeout(() => scrambleElement(el), 180);
+    el.addEventListener('mouseenter', () => {
+      scrambleElement(el);
+      logEvent(`[KINETIC] scramble("${el.textContent.trim().slice(0, 24)}")`);
+    });
   });
+
+  // Subtle Magnetic Buttons
+  if (!reduceMotion) {
+    document.querySelectorAll('.magnetic').forEach(btn => {
+      btn.addEventListener('mousemove', (e) => {
+        const rect = btn.getBoundingClientRect();
+        const dx = (e.clientX - rect.left - rect.width / 2) * 0.14;
+        const dy = (e.clientY - rect.top - rect.height / 2) * 0.18;
+        btn.style.transform = `translate(${dx}px, ${dy}px)`;
+      });
+      btn.addEventListener('mouseleave', () => {
+        btn.style.transform = '';
+      });
+    });
+  }
+
+  // Mouse-Reactive Interactive Grid Canvas (Ethiack-inspired)
+  const canvas = document.getElementById('bgCanvas');
+  if (canvas && !reduceMotion) {
+    const ctx = canvas.getContext('2d');
+    let width = 0;
+    let height = 0;
+
+    function resizeCanvas() {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    }
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+
+    function drawGrid() {
+      ctx.clearRect(0, 0, width, height);
+      const styles = getComputedStyle(document.documentElement);
+      const dotColor = styles.getPropertyValue('--canvas-dot').trim() || 'rgba(255,255,255,0.12)';
+      const activeColor = styles.getPropertyValue('--canvas-active').trim() || 'rgba(255,255,255,0.55)';
+      const step = 44;
+
+      for (let x = step / 2; x < width; x += step) {
+        for (let y = step / 2; y < height; y += step) {
+          const dx = x - mouseX;
+          const dy = y - mouseY;
+          const dist = Math.hypot(dx, dy);
+          const radius = dist < 130 ? 2.1 - (dist / 130) * 1.1 : 0.9;
+
+          ctx.beginPath();
+          ctx.arc(x, y, radius, 0, Math.PI * 2);
+          ctx.fillStyle = dist < 130 ? activeColor : dotColor;
+          ctx.fill();
+        }
+      }
+      requestAnimationFrame(drawGrid);
+    }
+    requestAnimationFrame(drawGrid);
+  }
 
   // Ctrl+K Command Palette & Live CLI
   const cmdBackdrop = document.getElementById('cmdBackdrop');
@@ -223,6 +325,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!cmdBackdrop) return;
     cmdBackdrop.classList.add('open');
     cmdBackdrop.setAttribute('aria-hidden', 'false');
+    logEvent('[CLI] command_palette("open")');
     setTimeout(() => cmdInput?.focus(), 40);
   }
 
@@ -261,14 +364,14 @@ document.addEventListener('DOMContentLoaded', () => {
       appendLine(`<span class="cmd-sys">OUT:</span> <a href="https://github.com/novaknightx/CogniCore" target="_blank" rel="noopener">CogniCore</a> • <a href="https://github.com/novaknightx/shortcuts-studio" target="_blank" rel="noopener">Shortcuts Studio</a> • <a href="https://github.com/novaknightx/phone-automations" target="_blank" rel="noopener">Phone Automations</a> • <a href="https://github.com/novaknightx/CODE-STROM" target="_blank" rel="noopener">Mitra AI</a>`);
     } else if (cmd === 'theme paper' || cmd === 'paper') {
       setTheme('paper');
-      appendLine(`<span class="cmd-sys">SYS:</span> Switched to Light Paper Editorial theme.`);
+      appendLine(`<span class="cmd-sys">SYS:</span> Switched to Light Paper theme + Bone Minimal Tee.`);
     } else if (cmd === 'theme dark' || cmd === 'dark') {
       setTheme('dark');
-      appendLine(`<span class="cmd-sys">SYS:</span> Switched to Dark Minimalist Editorial theme.`);
+      appendLine(`<span class="cmd-sys">SYS:</span> Switched to Dark Editorial theme + DPL Black Hoodie.`);
     } else if (cmd === 'theme') {
       const isPaper = document.documentElement.getAttribute('data-theme') === 'paper';
       setTheme(isPaper ? 'dark' : 'paper');
-      appendLine(`<span class="cmd-sys">SYS:</span> Theme toggled.`);
+      appendLine(`<span class="cmd-sys">SYS:</span> Theme &amp; outfit toggled.`);
     } else if (cmd === 'hire' || cmd === 'contact') {
       appendLine(`<span class="cmd-sys">OUT:</span> Opening WhatsApp inquiry (+91 72878 44929)...`);
       window.open('https://wa.me/917287844929?text=Hi%20Aravind%2C%20I%20used%20your%20portfolio%20terminal%20and%20want%20to%20work%20together.', '_blank', 'noopener');
