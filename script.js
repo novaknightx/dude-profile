@@ -25,7 +25,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Filter work rows
   const filterBtns = document.querySelectorAll('.filter-btn');
-  const workRows = document.querySelectorAll('.work-row');
+  const workRows = document.querySelectorAll('.work-item');
 
   filterBtns.forEach(btn => {
     btn.addEventListener('click', () => {
@@ -46,10 +46,10 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // Expandable Service Accordion Cards
-  document.querySelectorAll('.service-cell').forEach(card => {
+  document.querySelectorAll('.cap-card').forEach(card => {
     const toggle = () => {
       const expanded = card.classList.toggle('expanded');
-      const title = card.querySelector('h3')?.textContent || 'service';
+      const title = card.querySelector('h3')?.textContent || 'capability';
       logEvent(`[CAPABILITY] ${expanded ? 'expanded' : 'collapsed'}("${title}")`);
     };
     card.addEventListener('click', toggle);
