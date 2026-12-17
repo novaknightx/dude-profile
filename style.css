@@ -101,26 +101,27 @@ a {
 .page-shell {
   position: relative;
   z-index: 1;
-  width: min(1100px, 92%);
-  margin: 28px auto;
+  width: min(1080px, 90%);
+  margin: 28px auto 48px;
   display: flex;
   flex-direction: column;
-  gap: 22px;
+  gap: 0;
 }
 
 /* Framed Hero Card */
 .hero-frame {
   position: relative;
   background: var(--surface);
-  border: 2px solid var(--border-frame);
-  border-radius: 20px;
+  border: 1.5px solid var(--border-frame);
+  border-radius: 18px;
   padding: 28px 42px 26px;
   min-height: 540px;
+  margin-bottom: 36px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   overflow: hidden;
-  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.22);
   transition: background-color 0.35s ease, border-color 0.35s ease;
 }
 
@@ -440,13 +441,14 @@ html[data-theme="paper"] .portrait-light { opacity: 1; }
   writing-mode: vertical-rl;
 }
 
-/* Secondary Sections */
+/* Open Editorial Sections (No Playing-Card Boxes) */
 .section-frame {
-  background: var(--surface);
-  border: 1px solid var(--line-strong);
-  border-radius: 20px;
-  padding: 32px 38px;
-  transition: background-color 0.35s ease, border-color 0.35s ease;
+  background: transparent;
+  border: none;
+  border-top: 1px solid var(--line-strong);
+  border-radius: 0;
+  padding: 52px 4px;
+  transition: border-color 0.35s ease;
 }
 
 .mono-tag {
@@ -459,32 +461,33 @@ html[data-theme="paper"] .portrait-light { opacity: 1; }
 }
 
 .section-top {
-  margin-bottom: 22px;
+  margin-bottom: 28px;
 }
 
 .section-top h2 {
   font-size: clamp(1.5rem, 2.8vw, 2.05rem);
 }
 
-/* Capabilities Grid */
+/* Open Capabilities Columns */
 .cap-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 14px;
+  gap: 28px;
 }
 
 .cap-card {
-  padding: 20px;
-  border-radius: 14px;
-  border: 1px solid var(--line);
-  background: var(--surface-soft);
+  padding: 18px 0 0;
+  border-radius: 0;
+  border: none;
+  border-top: 1px solid var(--line-strong);
+  background: transparent;
   cursor: pointer;
   transition: border-color 0.2s ease, transform 0.2s ease;
 }
 
 .cap-card:hover,
 .cap-card.expanded {
-  border-color: var(--line-strong);
+  border-top-color: var(--text);
   transform: translateY(-2px);
 }
 
@@ -664,18 +667,19 @@ html[data-theme="paper"] .portrait-light { opacity: 1; }
   color: var(--surface);
 }
 
-/* Packages */
+/* Open Editorial Packages */
 .pkg-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
+  gap: 32px;
 }
 
 .pkg-card {
-  padding: 22px;
-  border-radius: 14px;
-  border: 1px solid var(--line);
-  background: var(--surface-soft);
+  padding: 20px 0 0;
+  border-radius: 0;
+  border: none;
+  border-top: 1px solid var(--line-strong);
+  background: transparent;
   display: flex;
   flex-direction: column;
 }
@@ -808,7 +812,8 @@ html[data-theme="paper"] .portrait-light { opacity: 1; }
 .site-footer {
   display: flex;
   justify-content: space-between;
-  padding: 4px 6px 14px;
+  border-top: 1px solid var(--line-strong);
+  padding: 24px 4px 14px;
   font-family: 'JetBrains Mono', monospace;
   font-size: 0.68rem;
   color: var(--muted);
@@ -856,8 +861,8 @@ html[data-theme="paper"] .portrait-light { opacity: 1; }
   }
 
   .section-frame {
-    padding: 24px 20px;
-    border-radius: 16px;
+    padding: 36px 0;
+    border-radius: 0;
   }
 
   .menu-btn { display: flex; }
