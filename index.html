@@ -17,9 +17,20 @@
     <div class="frame topbar-inner">
       <a href="#top" class="wordmark">DUDE ARAVIND</a>
 
-      <div class="topbar-status">
-        <span class="status-dot"></span>
-        <span>AVAILABLE FOR PROJECTS</span>
+      <div class="topbar-telemetry">
+        <span id="cursorCoords">X:0000 Y:0000</span>
+        <span class="telemetry-sep">/</span>
+        <span id="istClock">--:--:-- IST</span>
+      </div>
+
+      <div class="topbar-actions">
+        <button type="button" class="cmd-trigger" id="cmdTrigger" title="Open Command Palette (Ctrl+K)">
+          <span>&gt;_ CMD</span>
+          <kbd>Ctrl K</kbd>
+        </button>
+        <button type="button" class="theme-toggle" id="themeToggle" title="Switch Dark / Paper Theme">
+          <span id="themeLabel">PAPER</span>
+        </button>
       </div>
 
       <nav class="nav" id="navLinks">
@@ -42,7 +53,7 @@
     <section class="frame hero-grid">
       <div class="hero-left reveal">
         <p class="mono-label">00 / AI ENGINEER &amp; DIGITAL MARKETER</p>
-        <h1 class="hero-title">
+        <h1 class="hero-title" data-scramble>
           TURNING<br />
           COMPLEXITY<br />
           INTO CLARITY.
@@ -208,7 +219,7 @@
           <div class="work-num">01</div>
           <div class="work-main">
             <div class="work-title-line">
-              <h3>CogniCore</h3>
+              <h3 data-scramble>CogniCore</h3>
               <span class="work-cat">AI &amp; LLMS / PYTHON</span>
             </div>
             <p>A 100% local, privacy-preserving cognitive controller for LLMs with Ollama, SQLite BLOBs, Softmax Intent Router, Hybrid BM25/Dense RRF, and feedback-rule learning.</p>
@@ -222,7 +233,7 @@
           <div class="work-num">02</div>
           <div class="work-main">
             <div class="work-title-line">
-              <h3>Shortcuts Studio</h3>
+              <h3 data-scramble>Shortcuts Studio</h3>
               <span class="work-cat">AUTOMATION • PWA / JAVASCRIPT</span>
             </div>
             <p>Original visual workflow automation builder engineered as a Progressive Web App (PWA) with Capacitor Android support, inspired by mobile shortcut apps.</p>
@@ -236,7 +247,7 @@
           <div class="work-num">03</div>
           <div class="work-main">
             <div class="work-title-line">
-              <h3>Phone Automations</h3>
+              <h3 data-scramble>Phone Automations</h3>
               <span class="work-cat">ANDROID AUTOMATION / KOTLIN</span>
             </div>
             <p>Lightweight native Android rule-based automation app built with Jetpack Compose, Room, and WorkManager—designed for zero-polling background reliability.</p>
@@ -250,7 +261,7 @@
           <div class="work-num">04</div>
           <div class="work-main">
             <div class="work-title-line">
-              <h3>Mitra AI (CODE-STROM)</h3>
+              <h3 data-scramble>Mitra AI (CODE-STROM)</h3>
               <span class="work-cat">HYPERLOCAL AI ASSISTANT</span>
             </div>
             <p>Hyperlocal AI assistant built to support farmers with crop price updates, weather forecasts, government scheme guidance, crop disease detection, and advisory.</p>
@@ -357,6 +368,7 @@
 
   <footer class="frame footer">
     <span>&copy; 2026 DUDE ARAVIND</span>
+    <span class="footer-hint">PRESS <kbd>CTRL+K</kbd> FOR TERMINAL</span>
     <div class="footer-socials">
       <a href="https://github.com/novaknightx" target="_blank" rel="noopener">GITHUB</a>
       <a href="https://www.linkedin.com/in/dude-aravind-6ba80134a" target="_blank" rel="noopener">LINKEDIN</a>
@@ -364,6 +376,33 @@
       <a href="https://x.com/dudearavind4467" target="_blank" rel="noopener">X</a>
     </div>
   </footer>
+
+  <!-- Ctrl+K Command Palette & Live CLI -->
+  <div class="cmd-backdrop" id="cmdBackdrop" aria-hidden="true">
+    <div class="cmd-modal" role="dialog" aria-modal="true" aria-labelledby="cmdTitle">
+      <div class="cmd-header">
+        <span id="cmdTitle">DUDE_ARAVIND // COMMAND PALETTE</span>
+        <button type="button" class="cmd-close" id="cmdClose" aria-label="Close">ESC</button>
+      </div>
+
+      <div class="cmd-quick">
+        <button type="button" class="cmd-pill" data-cmd="projects">projects</button>
+        <button type="button" class="cmd-pill" data-cmd="packages">packages</button>
+        <button type="button" class="cmd-pill" data-cmd="theme">toggle theme</button>
+        <button type="button" class="cmd-pill" data-cmd="whoami">whoami</button>
+        <button type="button" class="cmd-pill" data-cmd="hire">hire ↗</button>
+      </div>
+
+      <div class="cmd-output" id="cmdOutput">
+        <div class="cmd-line"><span class="cmd-sys">SYS:</span> Type <code>help</code>, <code>projects</code>, <code>services</code>, <code>theme paper</code>, <code>theme dark</code>, or <code>hire</code>.</div>
+      </div>
+
+      <form class="cmd-input-row" id="cmdForm">
+        <span class="cmd-prompt">dude@aravind:~$</span>
+        <input type="text" id="cmdInput" autocomplete="off" spellcheck="false" placeholder="Type a command (e.g. help, projects, theme paper, hire)..." />
+      </form>
+    </div>
+  </div>
 
   <script src="script.js"></script>
 </body>
