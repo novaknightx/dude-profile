@@ -66,6 +66,25 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
+  // Package CTAs pre-select the corresponding service chip and scroll to contact
+  const packageCtas = document.querySelectorAll('.package-cta');
+  const contactSection = document.getElementById('contact');
+
+  packageCtas.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const targetService = btn.dataset.selectService;
+      chips.forEach(c => {
+        const match = c.dataset.service === targetService;
+        c.classList.toggle('active', match);
+        if (match) selectedService = targetService;
+      });
+      if (contactSection) {
+        contactSection.scrollIntoView({ behavior: 'smooth' });
+      }
+      setTimeout(() => document.getElementById('clientName')?.focus(), 450);
+    });
+  });
+
   function buildMessage() {
     const name = (document.getElementById('clientName')?.value || '').trim();
     const note = (document.getElementById('projectNote')?.value || '').trim();
