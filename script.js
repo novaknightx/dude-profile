@@ -1,10 +1,5 @@
 document.addEventListener('DOMContentLoaded', () => {
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const consoleLog = document.getElementById('consoleLog');
-
-  function logEvent(msg) {
-    if (consoleLog) consoleLog.textContent = msg;
-  }
 
   // Mobile menu
   const menuToggle = document.getElementById('menuToggle');
@@ -32,7 +27,6 @@ document.addEventListener('DOMContentLoaded', () => {
       filterBtns.forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
       const filter = btn.dataset.filter;
-      logEvent(`[FILTER] work.category("${filter}")`);
 
       workRows.forEach(row => {
         const categories = (row.dataset.category || '').split(' ');
@@ -45,38 +39,14 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // Expandable Service Accordion Cards
+  // Expandable Capability Cards
   document.querySelectorAll('.cap-card').forEach(card => {
-    const toggle = () => {
-      const expanded = card.classList.toggle('expanded');
-      const title = card.querySelector('h3')?.textContent || 'capability';
-      logEvent(`[CAPABILITY] ${expanded ? 'expanded' : 'collapsed'}("${title}")`);
-    };
+    const toggle = () => card.classList.toggle('expanded');
     card.addEventListener('click', toggle);
     card.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
         toggle();
-      }
-    });
-  });
-
-  // Interactive IDE Code Switcher
-  const ideSnippets = {
-    ai: `# Local Privacy-First AI Pipeline\nfrom cognicore import IntentRouter, HybridMemory\n\nrouter = IntentRouter(model="ollama/llama3")\nmemory = HybridMemory(bm25=True, dense=True)\n\ndef handle_query(prompt: str) -> str:\n    ctx = memory.retrieve(prompt, top_k=5)\n    return router.generate(prompt, context=ctx)`,
-    auto: `// Event-Driven Lead & Workflow Automation\nexport async function onLeadCaptured(lead) {\n  const intent = await classifyIntent(lead.message);\n  await routeToWhatsApp({ name: lead.name, intent });\n  return { status: "automated", latencyMs: 140 };\n}`,
-    growth: `{\n  "brand": "@aravind.dnd",\n  "funnel": ["Hook Reel (0-3s)", "Saveable Carousel", "DM Keyword"],\n  "goal": "Convert organic attention into booked projects",\n  "stack": ["SEO", "Motion Edits", "AI Content Ops"]\n}`
-  };
-
-  const ideCode = document.getElementById('ideCode');
-  document.querySelectorAll('.ide-tab').forEach(tab => {
-    tab.addEventListener('click', () => {
-      document.querySelectorAll('.ide-tab').forEach(t => t.classList.remove('active'));
-      tab.classList.add('active');
-      const key = tab.dataset.ide;
-      if (ideCode && ideSnippets[key]) {
-        ideCode.querySelector('code').textContent = ideSnippets[key];
-        logEvent(`[IDE] opened("${tab.textContent.trim()}")`);
       }
     });
   });
@@ -107,7 +77,6 @@ document.addEventListener('DOMContentLoaded', () => {
       chips.forEach(c => c.classList.remove('active'));
       chip.classList.add('active');
       selectedService = chip.dataset.service || 'Project Inquiry';
-      logEvent(`[BRIEF] service="${selectedService}"`);
     });
   });
 
@@ -123,7 +92,6 @@ document.addEventListener('DOMContentLoaded', () => {
         c.classList.toggle('active', match);
         if (match) selectedService = targetService;
       });
-      logEvent(`[PACKAGE] selected("${targetService}")`);
       if (contactSection) contactSection.scrollIntoView({ behavior: 'smooth' });
       setTimeout(() => document.getElementById('clientName')?.focus(), 450);
     });
@@ -142,63 +110,26 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('inquiryForm')?.addEventListener('submit', (e) => {
     e.preventDefault();
     const text = encodeURIComponent(buildMessage());
-    logEvent(`[DISPATCH] whatsapp_brief("${selectedService}")`);
     window.open(`https://wa.me/917287844929?text=${text}`, '_blank', 'noopener');
   });
 
   document.getElementById('emailBtn')?.addEventListener('click', () => {
     const subject = encodeURIComponent(`Project Inquiry: ${selectedService}`);
     const body = encodeURIComponent(buildMessage());
-    logEvent(`[DISPATCH] email_brief("${selectedService}")`);
     window.location.href = `mailto:dudearavindsunny@gmail.com?subject=${subject}&body=${body}`;
   });
 
-  // Live Cursor Coordinates & IST Clock
-  const cursorCoords = document.getElementById('cursorCoords');
-  let mouseX = -999;
-  let mouseY = -999;
-
-  window.addEventListener('mousemove', (e) => {
-    mouseX = e.clientX;
-    mouseY = e.clientY;
-    if (cursorCoords) {
-      const x = String(Math.round(mouseX)).padStart(4, '0');
-      const y = String(Math.round(mouseY)).padStart(4, '0');
-      cursorCoords.textContent = `X:${x} Y:${y}`;
-    }
-  }, { passive: true });
-
-  const istClock = document.getElementById('istClock');
-  function updateClock() {
-    if (!istClock) return;
-    const formatted = new Date().toLocaleTimeString('en-IN', {
-      timeZone: 'Asia/Kolkata',
-      hour12: false,
-      hour: '2-digit',
-      minute: '2-digit',
-      second: '2-digit'
-    });
-    istClock.textContent = `${formatted} IST`;
-  }
-  updateClock();
-  setInterval(updateClock, 1000);
-
-  // Dark / Paper Editorial Theme Toggle (switches outfit portrait too!)
+  // Dark / Paper Theme Toggle (swaps Black & White DPL Hoodie cutouts)
   const themeToggle = document.getElementById('themeToggle');
   const themeLabel = document.getElementById('themeLabel');
-  const outfitIndicator = document.getElementById('outfitIndicator');
 
   function setTheme(mode) {
     if (mode === 'paper') {
       document.documentElement.setAttribute('data-theme', 'paper');
       if (themeLabel) themeLabel.textContent = 'DARK';
-      if (outfitIndicator) outfitIndicator.textContent = 'MODE: PAPER / DPL WHITE HOODIE';
-      logEvent('[THEME] mode="paper" · outfit="dpl_white_hoodie"');
     } else {
       document.documentElement.removeAttribute('data-theme');
       if (themeLabel) themeLabel.textContent = 'PAPER';
-      if (outfitIndicator) outfitIndicator.textContent = 'MODE: DARK / DPL HOODIE';
-      logEvent('[THEME] mode="dark" · outfit="dpl_black_hoodie"');
     }
     try { localStorage.setItem('dude-theme', mode); } catch (_) {}
   }
@@ -253,10 +184,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   document.querySelectorAll('[data-scramble]').forEach(el => {
     if (el.tagName === 'H1') setTimeout(() => scrambleElement(el), 180);
-    el.addEventListener('mouseenter', () => {
-      scrambleElement(el);
-      logEvent(`[KINETIC] scramble("${el.textContent.trim().slice(0, 24)}")`);
-    });
+    el.addEventListener('mouseenter', () => scrambleElement(el));
   });
 
   // Subtle Magnetic Buttons
@@ -272,10 +200,33 @@ document.addEventListener('DOMContentLoaded', () => {
         btn.style.transform = '';
       });
     });
+
+    // Subtle Dynamic Mouse Parallax on Hero Cutout
+    const heroVisual = document.getElementById('heroVisual');
+    const portraitWrap = document.getElementById('portraitWrap');
+    if (heroVisual && portraitWrap) {
+      heroVisual.addEventListener('mousemove', (e) => {
+        const rect = heroVisual.getBoundingClientRect();
+        const x = ((e.clientX - rect.left) / rect.width - 0.5) * 14;
+        const y = ((e.clientY - rect.top) / rect.height - 0.5) * 10;
+        portraitWrap.style.transform = `translate(${x}px, ${y}px)`;
+      });
+      heroVisual.addEventListener('mouseleave', () => {
+        portraitWrap.style.transform = '';
+      });
+    }
   }
 
-  // Mouse-Reactive Interactive Grid Canvas (Ethiack-inspired)
+  // Mouse-Reactive Interactive Grid Canvas
   const canvas = document.getElementById('bgCanvas');
+  let mouseX = -999;
+  let mouseY = -999;
+
+  window.addEventListener('mousemove', (e) => {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+  }, { passive: true });
+
   if (canvas && !reduceMotion) {
     const ctx = canvas.getContext('2d');
     let width = 0;
@@ -291,20 +242,18 @@ document.addEventListener('DOMContentLoaded', () => {
     function drawGrid() {
       ctx.clearRect(0, 0, width, height);
       const styles = getComputedStyle(document.documentElement);
-      const dotColor = styles.getPropertyValue('--canvas-dot').trim() || 'rgba(255,255,255,0.12)';
-      const activeColor = styles.getPropertyValue('--canvas-active').trim() || 'rgba(255,255,255,0.55)';
-      const step = 44;
+      const dotColor = styles.getPropertyValue('--canvas-dot').trim() || 'rgba(255,255,255,0.08)';
+      const activeColor = styles.getPropertyValue('--canvas-active').trim() || 'rgba(255,255,255,0.44)';
+      const step = 46;
 
       for (let x = step / 2; x < width; x += step) {
         for (let y = step / 2; y < height; y += step) {
-          const dx = x - mouseX;
-          const dy = y - mouseY;
-          const dist = Math.hypot(dx, dy);
-          const radius = dist < 130 ? 2.1 - (dist / 130) * 1.1 : 0.9;
+          const dist = Math.hypot(x - mouseX, y - mouseY);
+          const radius = dist < 120 ? 2.0 - (dist / 120) * 1.0 : 0.85;
 
           ctx.beginPath();
           ctx.arc(x, y, radius, 0, Math.PI * 2);
-          ctx.fillStyle = dist < 130 ? activeColor : dotColor;
+          ctx.fillStyle = dist < 120 ? activeColor : dotColor;
           ctx.fill();
         }
       }
@@ -312,101 +261,4 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     requestAnimationFrame(drawGrid);
   }
-
-  // Ctrl+K Command Palette & Live CLI
-  const cmdBackdrop = document.getElementById('cmdBackdrop');
-  const cmdTrigger = document.getElementById('cmdTrigger');
-  const cmdClose = document.getElementById('cmdClose');
-  const cmdForm = document.getElementById('cmdForm');
-  const cmdInput = document.getElementById('cmdInput');
-  const cmdOutput = document.getElementById('cmdOutput');
-
-  function openCmd() {
-    if (!cmdBackdrop) return;
-    cmdBackdrop.classList.add('open');
-    cmdBackdrop.setAttribute('aria-hidden', 'false');
-    logEvent('[CLI] command_palette("open")');
-    setTimeout(() => cmdInput?.focus(), 40);
-  }
-
-  function closeCmd() {
-    if (!cmdBackdrop) return;
-    cmdBackdrop.classList.remove('open');
-    cmdBackdrop.setAttribute('aria-hidden', 'true');
-  }
-
-  function appendLine(html) {
-    if (!cmdOutput) return;
-    const div = document.createElement('div');
-    div.className = 'cmd-line';
-    div.innerHTML = html;
-    cmdOutput.appendChild(div);
-    cmdOutput.scrollTop = cmdOutput.scrollHeight;
-  }
-
-  function runCommand(raw) {
-    const cmd = raw.trim().toLowerCase();
-    if (!cmd) return;
-    appendLine(`<span class="cmd-user">&gt; ${raw.replace(/</g, '&lt;')}</span>`);
-
-    if (cmd === 'help') {
-      appendLine(`<span class="cmd-sys">CMD:</span> <code>whoami</code> • <code>services</code> • <code>packages</code> • <code>projects</code> • <code>theme paper</code> • <code>theme dark</code> • <code>hire</code> • <code>clear</code>`);
-    } else if (cmd === 'whoami') {
-      appendLine(`<span class="cmd-sys">OUT:</span> Dude Aravind — AI Engineer, Workflow Automation Builder, Web Developer &amp; Digital Marketer.`);
-    } else if (cmd === 'services') {
-      appendLine(`<span class="cmd-sys">OUT:</span> 01. AI Engineering | 02. Automations | 03. Web Dev | 04. Digital Marketing`);
-      document.getElementById('services')?.scrollIntoView({ behavior: 'smooth' });
-    } else if (cmd === 'packages') {
-      appendLine(`<span class="cmd-sys">OUT:</span> Scrolling to Service Packages (Website Build, AI &amp; Automation, Content &amp; Reels).`);
-      closeCmd();
-      document.getElementById('packages')?.scrollIntoView({ behavior: 'smooth' });
-    } else if (cmd === 'projects') {
-      appendLine(`<span class="cmd-sys">OUT:</span> <a href="https://github.com/novaknightx/CogniCore" target="_blank" rel="noopener">CogniCore</a> • <a href="https://github.com/novaknightx/shortcuts-studio" target="_blank" rel="noopener">Shortcuts Studio</a> • <a href="https://github.com/novaknightx/phone-automations" target="_blank" rel="noopener">Phone Automations</a> • <a href="https://github.com/novaknightx/CODE-STROM" target="_blank" rel="noopener">Mitra AI</a>`);
-    } else if (cmd === 'theme paper' || cmd === 'paper') {
-      setTheme('paper');
-      appendLine(`<span class="cmd-sys">SYS:</span> Switched to Light Paper theme + Bone Minimal Tee.`);
-    } else if (cmd === 'theme dark' || cmd === 'dark') {
-      setTheme('dark');
-      appendLine(`<span class="cmd-sys">SYS:</span> Switched to Dark Editorial theme + DPL Black Hoodie.`);
-    } else if (cmd === 'theme') {
-      const isPaper = document.documentElement.getAttribute('data-theme') === 'paper';
-      setTheme(isPaper ? 'dark' : 'paper');
-      appendLine(`<span class="cmd-sys">SYS:</span> Theme &amp; outfit toggled.`);
-    } else if (cmd === 'hire' || cmd === 'contact') {
-      appendLine(`<span class="cmd-sys">OUT:</span> Opening WhatsApp inquiry (+91 72878 44929)...`);
-      window.open('https://wa.me/917287844929?text=Hi%20Aravind%2C%20I%20used%20your%20portfolio%20terminal%20and%20want%20to%20work%20together.', '_blank', 'noopener');
-    } else if (cmd === 'clear') {
-      if (cmdOutput) cmdOutput.innerHTML = '';
-    } else {
-      appendLine(`<span class="cmd-sys">ERR:</span> Unknown command "${raw.replace(/</g, '&lt;')}". Type <code>help</code>.`);
-    }
-  }
-
-  cmdTrigger?.addEventListener('click', openCmd);
-  cmdClose?.addEventListener('click', closeCmd);
-  cmdBackdrop?.addEventListener('click', (e) => {
-    if (e.target === cmdBackdrop) closeCmd();
-  });
-
-  document.querySelectorAll('.cmd-pill').forEach(pill => {
-    pill.addEventListener('click', () => runCommand(pill.dataset.cmd || 'help'));
-  });
-
-  cmdForm?.addEventListener('submit', (e) => {
-    e.preventDefault();
-    if (!cmdInput) return;
-    const val = cmdInput.value;
-    cmdInput.value = '';
-    runCommand(val);
-  });
-
-  window.addEventListener('keydown', (e) => {
-    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
-      e.preventDefault();
-      if (cmdBackdrop?.classList.contains('open')) closeCmd();
-      else openCmd();
-    } else if (e.key === 'Escape' && cmdBackdrop?.classList.contains('open')) {
-      closeCmd();
-    }
-  });
 });

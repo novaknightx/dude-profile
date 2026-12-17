@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Dude Aravind — AI Engineer &amp; Digital Marketer</title>
-  <meta name="description" content="Minimal monochrome portfolio of Dude Aravind — AI Engineer, Workflow Automation Builder, Web Developer, and Digital Marketer." />
+  <meta name="description" content="Minimal portfolio of Dude Aravind — AI Engineer, Automation Builder, Web Developer, and Digital Marketer." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -13,27 +13,24 @@
 <body>
   <canvas id="bgCanvas" class="bg-canvas" aria-hidden="true"></canvas>
 
-  <!-- Outer Ambient Circle & Crosshairs -->
   <div class="ambient-circle" aria-hidden="true"></div>
   <span class="crosshair ch-1" aria-hidden="true">+</span>
   <span class="crosshair ch-2" aria-hidden="true">+</span>
   <span class="crosshair ch-3" aria-hidden="true">+</span>
 
   <div class="page-shell">
-    <!-- Hero Framed Window (Exact Behance Monochrome Inspo) -->
+    <!-- Hero Framed Window -->
     <section class="hero-frame" id="top">
-      <!-- Subtle vertical column guide lines -->
       <div class="guide-lines" aria-hidden="true">
         <span></span><span></span><span></span><span></span>
       </div>
 
-      <!-- Minimal Header -->
+      <!-- Minimal Header with DPL Orbital Logo -->
       <header class="frame-header">
-        <a href="#top" class="logo-mark" aria-label="Dude Aravind Home">
-          <svg viewBox="0 0 36 36" width="32" height="32" fill="none">
-            <circle cx="18" cy="18" r="14" stroke="currentColor" stroke-width="2.5" stroke-dasharray="68 20" stroke-linecap="round" />
-            <path d="M18 9V18H25" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
-          </svg>
+        <a href="#top" class="dpl-orbit-logo" aria-label="DPL Home">
+          <span class="orbit-ring orbit-1" aria-hidden="true"></span>
+          <span class="orbit-ring orbit-2" aria-hidden="true"></span>
+          <span class="dpl-text">DPL</span>
         </a>
 
         <nav class="nav" id="navLinks">
@@ -45,8 +42,7 @@
         </nav>
 
         <div class="header-controls">
-          <button type="button" class="ctrl-btn" id="cmdTrigger" title="Command Palette (Ctrl+K)">&gt;_ CMD</button>
-          <button type="button" class="ctrl-btn" id="themeToggle" title="Toggle Dark / Paper Mode">
+          <button type="button" class="ctrl-btn" id="themeToggle" title="Switch Dark / Paper Theme">
             <span id="themeLabel">PAPER</span>
           </button>
           <button class="menu-btn" id="menuToggle" aria-label="Toggle menu" aria-expanded="false">
@@ -75,23 +71,18 @@
           </a>
         </div>
 
-        <!-- Iconic X + Portrait Centerpiece -->
-        <div class="hero-visual reveal">
+        <!-- Clean Floating Cutout over Soft Halo (No X) -->
+        <div class="hero-visual reveal" id="heroVisual">
           <div class="soft-halo" aria-hidden="true"></div>
 
-          <svg class="big-x" viewBox="0 0 220 220" aria-hidden="true">
-            <line x1="22" y1="22" x2="198" y2="198" stroke="currentColor" stroke-width="26" stroke-linecap="butt" />
-            <line x1="198" y1="22" x2="22" y2="198" stroke="currentColor" stroke-width="26" stroke-linecap="butt" />
-          </svg>
-
-          <div class="portrait-cutout-wrap">
-            <img src="dude-dark-cutout.png" alt="Dude Aravind — Dark Mode" class="portrait-img portrait-dark" />
-            <img src="dude-light-cutout.png" alt="Dude Aravind — Light Mode" class="portrait-img portrait-light" />
+          <div class="portrait-cutout-wrap" id="portraitWrap">
+            <img src="dude-dark-cutout.png" alt="Dude Aravind" class="portrait-img portrait-dark" />
+            <img src="dude-light-cutout.png" alt="Dude Aravind" class="portrait-img portrait-light" />
           </div>
         </div>
       </div>
 
-      <!-- Hero Footer Strip -->
+      <!-- Clean Hero Footer Strip -->
       <div class="hero-bottom">
         <div class="social-slash">
           <a href="https://github.com/novaknightx" target="_blank" rel="noopener">GitHub</a>
@@ -101,25 +92,17 @@
           <a href="https://www.linkedin.com/in/dude-aravind-6ba80134a" target="_blank" rel="noopener">LinkedIn</a>
         </div>
 
-        <div class="hero-telemetry">
-          <span id="cursorCoords">X:0000 Y:0000</span>
-          <span>/</span>
-          <span id="istClock">--:--:-- IST</span>
-          <span>/</span>
-          <span id="outfitIndicator">DPL HOODIE</span>
-        </div>
-
         <a href="#services" class="scroll-down">
           <span>SCROLL DOWN</span>
-          <span class="scroll-arrow">↓</span>
+          <span>↓</span>
         </a>
       </div>
     </section>
 
-    <!-- Capabilities & Live IDE -->
+    <!-- Capabilities -->
     <section id="services" class="section-frame">
       <div class="section-top reveal">
-        <span class="mono-tag">01 / capabilities — click to inspect</span>
+        <span class="mono-tag">01 / capabilities</span>
         <h2>what i build.</h2>
       </div>
 
@@ -130,11 +113,11 @@
             <span class="expand-icon">+</span>
           </div>
           <h3 data-scramble>ai engineering.</h3>
-          <p>Local &amp; cloud LLM pipelines, hybrid RAG search, and smart assistants built for speed and privacy.</p>
+          <p>Local &amp; cloud LLM workflows, smart search, and custom assistants built for speed.</p>
           <div class="cap-extra">
-            <span>• Ollama &amp; Local LLM Controllers</span>
-            <span>• Custom Chatbots &amp; RAG Search</span>
-            <span>• Python ML &amp; Intent Routing</span>
+            <span>• Local LLM Pipelines</span>
+            <span>• Custom Chatbots &amp; RAG</span>
+            <span>• Intelligent Routing</span>
           </div>
         </article>
 
@@ -144,7 +127,7 @@
             <span class="expand-icon">+</span>
           </div>
           <h3 data-scramble>automations.</h3>
-          <p>Rule-based workflows, WhatsApp &amp; IG lead routing, and custom tools that eliminate manual tasks.</p>
+          <p>Rule-based workflows, WhatsApp &amp; IG lead routing, and tools that save hours weekly.</p>
           <div class="cap-extra">
             <span>• WhatsApp &amp; IG Lead Capture</span>
             <span>• Visual Workflow Builders</span>
@@ -158,11 +141,11 @@
             <span class="expand-icon">+</span>
           </div>
           <h3 data-scramble>web development.</h3>
-          <p>Minimal, high-contrast studio websites, landing pages, and PWAs crafted to convert visitors.</p>
+          <p>Minimal, high-contrast studio websites, landing pages, and PWAs crafted to convert.</p>
           <div class="cap-extra">
             <span>• Custom Minimal Studio Sites</span>
-            <span>• Interactive UI &amp; Micro-Motion</span>
-            <span>• PWAs &amp; High-Speed Hosting</span>
+            <span>• Interactive UI &amp; Motion</span>
+            <span>• Fast Responsive Builds</span>
           </div>
         </article>
 
@@ -172,45 +155,40 @@
             <span class="expand-icon">+</span>
           </div>
           <h3 data-scramble>digital marketing.</h3>
-          <p>Hook-driven Reels, carousel systems, profile funnels, and SEO copy that drive qualified inquiries.</p>
+          <p>Hook-driven Reels, carousel systems, profile funnels, and SEO copy that drive leads.</p>
           <div class="cap-extra">
-            <span>• Hook-Driven Reels &amp; Carousels</span>
-            <span>• Profile &amp; Bio Conversion Audits</span>
-            <span>• SEO &amp; Competitor Strategy</span>
+            <span>• Hook-Driven Reels &amp; Edits</span>
+            <span>• Profile &amp; Bio Optimization</span>
+            <span>• SEO &amp; Content Strategy</span>
           </div>
         </article>
       </div>
     </section>
 
-    <!-- About + Interactive IDE -->
+    <!-- About (Clean Minimal, No Code Explanation Box) -->
     <section id="about" class="section-frame about-split">
       <div class="about-copy reveal">
         <span class="mono-tag">02 / profile</span>
         <h2>engineer by code.<br />marketer by strategy.</h2>
         <p>
-          I'm <strong>Dude Aravind</strong>, a B.Tech undergrad and independent builder working across AI engineering, workflow automation, web development, and digital marketing.
+          I'm <strong>Dude Aravind</strong>, an independent builder working across AI engineering, workflow automation, web development, and digital marketing.
         </p>
         <p>
           Most developers ignore distribution, and most marketers can't build systems. I combine both—shipping clean digital products and the content funnels that bring them customers.
         </p>
       </div>
 
-      <div class="about-ide reveal">
-        <div class="ide-box">
-          <div class="ide-tabs" role="tablist">
-            <button type="button" class="ide-tab active" data-ide="ai">ai_agent.py</button>
-            <button type="button" class="ide-tab" data-ide="auto">workflow.js</button>
-            <button type="button" class="ide-tab" data-ide="growth">growth.json</button>
-          </div>
-          <pre class="ide-code" id="ideCode"><code># Local Privacy-First AI Pipeline
-from cognicore import IntentRouter, HybridMemory
-
-router = IntentRouter(model="ollama/llama3")
-memory = HybridMemory(bm25=True, dense=True)
-
-def handle_query(prompt: str) -> str:
-    ctx = memory.retrieve(prompt, top_k=5)
-    return router.generate(prompt, context=ctx)</code></pre>
+      <div class="about-stack reveal">
+        <span class="mono-tag">core focus</span>
+        <div class="stack-pills">
+          <span>AI Systems</span>
+          <span>Workflow Automation</span>
+          <span>Web Development</span>
+          <span>Digital Marketing</span>
+          <span>Reels &amp; Content</span>
+          <span>SEO &amp; Funnels</span>
+          <span>Android / PWAs</span>
+          <span>Python &amp; JS</span>
         </div>
       </div>
     </section>
@@ -220,7 +198,7 @@ def handle_query(prompt: str) -> str:
       <div class="section-top work-top reveal">
         <div>
           <span class="mono-tag">03 / selected works</span>
-          <h2>github repos &amp; builds.</h2>
+          <h2>projects &amp; builds.</h2>
         </div>
 
         <div class="filters" role="tablist" aria-label="Filter projects">
@@ -236,7 +214,7 @@ def handle_query(prompt: str) -> str:
           <span class="work-num">01</span>
           <div class="work-info">
             <h3 data-scramble>CogniCore</h3>
-            <p>100% local, privacy-preserving cognitive controller for LLMs with Ollama, SQLite BLOBs, Softmax Intent Router, and Hybrid BM25/Dense RRF.</p>
+            <p>100% local, privacy-preserving cognitive controller for LLMs with intent routing, hybrid memory retrieval, and feedback learning.</p>
           </div>
           <a href="https://github.com/novaknightx/CogniCore" target="_blank" rel="noopener" class="work-cta">REPO →</a>
         </article>
@@ -245,7 +223,7 @@ def handle_query(prompt: str) -> str:
           <span class="work-num">02</span>
           <div class="work-info">
             <h3 data-scramble>Shortcuts Studio</h3>
-            <p>Original visual workflow automation builder engineered as a Progressive Web App (PWA) with Capacitor Android support.</p>
+            <p>Visual workflow automation builder engineered as a Progressive Web App (PWA) with Capacitor Android support.</p>
           </div>
           <a href="https://github.com/novaknightx/shortcuts-studio" target="_blank" rel="noopener" class="work-cta">REPO →</a>
         </article>
@@ -254,7 +232,7 @@ def handle_query(prompt: str) -> str:
           <span class="work-num">03</span>
           <div class="work-info">
             <h3 data-scramble>Phone Automations</h3>
-            <p>Lightweight native Android rule-based automation app built with Jetpack Compose, Room, and WorkManager with zero polling.</p>
+            <p>Lightweight native Android rule-based automation app designed for reliable zero-polling background execution.</p>
           </div>
           <a href="https://github.com/novaknightx/phone-automations" target="_blank" rel="noopener" class="work-cta">REPO →</a>
         </article>
@@ -262,7 +240,7 @@ def handle_query(prompt: str) -> str:
         <article class="work-item reveal" data-category="ai web">
           <span class="work-num">04</span>
           <div class="work-info">
-            <h3 data-scramble>Mitra AI (CODE-STROM)</h3>
+            <h3 data-scramble>Mitra AI</h3>
             <p>Hyperlocal AI assistant supporting farmers with crop prices, weather forecasts, government schemes, and crop disease detection.</p>
           </div>
           <a href="https://github.com/novaknightx/CODE-STROM" target="_blank" rel="noopener" class="work-cta">REPO →</a>
@@ -298,7 +276,7 @@ def handle_query(prompt: str) -> str:
           <span class="cap-num">PKG 02</span>
           <h3>ai &amp; automation.</h3>
           <ul>
-            <li>Custom AI assistant / LLM pipeline</li>
+            <li>Custom AI assistant / workflow</li>
             <li>WhatsApp &amp; Instagram lead routing</li>
             <li>Rule-based APIs &amp; task triggers</li>
             <li>Clean handoff &amp; documentation</li>
@@ -360,40 +338,10 @@ def handle_query(prompt: str) -> str:
       </form>
     </section>
 
-    <!-- Console + Footer -->
-    <div class="console-strip" aria-live="polite">
-      <span class="console-tag">CONSOLE.LOG</span>
-      <span id="consoleLog">[INIT] monochrome_x mounted · theme="dark" · press Ctrl+K for CLI</span>
-    </div>
-
     <footer class="site-footer">
       <span>&copy; 2026 DUDE ARAVIND</span>
-      <span>PRESS <kbd>CTRL+K</kbd> FOR TERMINAL</span>
+      <span>DPL STUDIO</span>
     </footer>
-  </div>
-
-  <!-- Ctrl+K Command Palette -->
-  <div class="cmd-backdrop" id="cmdBackdrop" aria-hidden="true">
-    <div class="cmd-modal" role="dialog" aria-modal="true" aria-labelledby="cmdTitle">
-      <div class="cmd-header">
-        <span id="cmdTitle">DUDE_ARAVIND // COMMAND PALETTE</span>
-        <button type="button" class="cmd-close" id="cmdClose" aria-label="Close">ESC</button>
-      </div>
-      <div class="cmd-quick">
-        <button type="button" class="cmd-pill" data-cmd="projects">projects</button>
-        <button type="button" class="cmd-pill" data-cmd="packages">packages</button>
-        <button type="button" class="cmd-pill" data-cmd="theme">toggle theme</button>
-        <button type="button" class="cmd-pill" data-cmd="whoami">whoami</button>
-        <button type="button" class="cmd-pill" data-cmd="hire">hire ↗</button>
-      </div>
-      <div class="cmd-output" id="cmdOutput">
-        <div class="cmd-line"><span class="cmd-sys">SYS:</span> Type <code>help</code>, <code>projects</code>, <code>services</code>, <code>theme paper</code>, <code>theme dark</code>, or <code>hire</code>.</div>
-      </div>
-      <form class="cmd-input-row" id="cmdForm">
-        <span class="cmd-prompt">dude@aravind:~$</span>
-        <input type="text" id="cmdInput" autocomplete="off" spellcheck="false" placeholder="Type a command..." />
-      </form>
-    </div>
   </div>
 
   <script src="script.js"></script>
