@@ -4,27 +4,35 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Dude Aravind — AI Engineer, Automations, Web Dev &amp; Digital Marketing</title>
-  <meta name="description" content="Interactive dark minimalist editorial portfolio of Dude Aravind — AI Engineer, Automation Builder, Web Developer, and Digital Marketer." />
+  <meta name="description" content="Bento studio portfolio of Dude Aravind — AI Engineer, Automation Builder, Web Developer, and Digital Marketer." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <!-- Mouse-reactive interactive background canvas -->
   <canvas id="bgCanvas" class="bg-canvas" aria-hidden="true"></canvas>
 
-  <!-- Top Hairline Navigation -->
-  <header class="topbar" id="top">
-    <div class="frame topbar-inner">
-      <a href="#top" class="wordmark">DUDE ARAVIND</a>
+  <!-- Floating Pill Navbar -->
+  <header class="topbar-wrap" id="top">
+    <div class="container topbar">
+      <a href="#top" class="wordmark">
+        <span class="accent-dot"></span>
+        <span>DUDE ARAVIND</span>
+      </a>
 
       <div class="topbar-telemetry">
         <span id="cursorCoords">X:0000 Y:0000</span>
-        <span class="telemetry-sep">/</span>
+        <span class="telemetry-sep">•</span>
         <span id="istClock">--:--:-- IST</span>
       </div>
+
+      <nav class="nav" id="navLinks">
+        <a href="#services">CAPABILITIES</a>
+        <a href="#packages">PACKAGES</a>
+        <a href="#work">WORK</a>
+        <a href="#contact">CONTACT</a>
+      </nav>
 
       <div class="topbar-actions">
         <button type="button" class="cmd-trigger" id="cmdTrigger" title="Open Command Palette (Ctrl+K)">
@@ -34,31 +42,24 @@
         <button type="button" class="theme-toggle" id="themeToggle" title="Switch Dark / Paper Theme">
           <span id="themeLabel">PAPER</span>
         </button>
+        <button class="menu-btn" id="menuToggle" aria-label="Toggle menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+        </button>
       </div>
-
-      <nav class="nav" id="navLinks">
-        <a href="#services">SERVICES</a>
-        <a href="#packages">PACKAGES</a>
-        <a href="#work">WORK</a>
-        <a href="#about">ABOUT</a>
-        <a href="#contact" class="nav-link-cta">CONTACT ↗</a>
-      </nav>
-
-      <button class="menu-btn" id="menuToggle" aria-label="Toggle menu" aria-expanded="false">
-        <span></span>
-        <span></span>
-      </button>
     </div>
   </header>
 
-  <main>
-    <!-- Editorial Hero Grid -->
-    <section class="frame hero-grid">
-      <div class="hero-left reveal">
+  <main class="container main-wrap">
+    <!-- Asymmetric Bento Hero -->
+    <section class="hero-bento">
+      <div class="bento-card hero-main reveal">
         <div class="hero-top-row">
-          <p class="mono-label">00 / AI ENGINEER &amp; DIGITAL MARKETER</p>
+          <span class="status-pill">
+            <span class="pulse-dot"></span>
+            AVAILABLE FOR FREELANCE &amp; AGENCY BUILDS
+          </span>
 
-          <!-- Rotating Concentric Typography Ring (Content Architecture inspo) -->
           <div class="concentric-ring" id="concentricRing" aria-hidden="true">
             <svg viewBox="0 0 120 120" class="ring-svg">
               <defs>
@@ -76,13 +77,13 @@
         </div>
 
         <h1 class="hero-title" data-scramble>
-          TURNING<br />
-          COMPLEXITY<br />
-          INTO CLARITY.
+          I ENGINEER<br />
+          <span class="accent-text">AI SYSTEMS</span> &amp;<br />
+          DIGITAL GROWTH.
         </h1>
 
         <p class="hero-sub">
-          I build <strong>AI systems</strong>, <strong>workflow automations</strong>, <strong>modern websites</strong>, and <strong>digital growth engines</strong> for founders and businesses that want measurable results—without the bloat.
+          Hi, I'm <strong>Dude Aravind</strong> — an AI Engineer, Workflow Automation Builder, Web Developer, and Digital Marketer turning complex ideas into fast websites, smart automations, and leads.
         </p>
 
         <div class="hero-actions">
@@ -91,274 +92,42 @@
             <span>↗</span>
           </a>
           <a href="#work" class="btn-outline magnetic">
-            <span>SELECTED WORK</span>
+            <span>EXPLORE WORK</span>
             <span>↓</span>
           </a>
         </div>
       </div>
 
-      <div class="hero-right reveal">
+      <div class="bento-card hero-portrait-card reveal">
         <div class="portrait-frame">
-          <!-- Dark Mode Outfit (DPL Black Hoodie) & Light Mode Outfit (Bone Minimal Tee) -->
           <img src="dude-dark.jpg" alt="Dude Aravind — Dark Studio" class="portrait-img portrait-dark" />
           <img src="dude-light.jpg" alt="Dude Aravind — Light Studio" class="portrait-img portrait-light" />
         </div>
-        <div class="portrait-meta">
-          <span>INDIA — REMOTE WORLDWIDE</span>
-          <span id="outfitIndicator">MODE: DARK / DPL HOODIE</span>
+        <div class="portrait-badge">
+          <div>
+            <strong>DUDE ARAVIND</strong>
+            <span id="outfitIndicator">MODE: DARK / DPL HOODIE</span>
+          </div>
+          <span class="loc-tag">INDIA • REMOTE</span>
         </div>
       </div>
     </section>
 
-    <!-- Discipline Strip -->
-    <section class="frame strip-grid">
-      <div class="strip-cell"><span>01</span>AI ENGINEERING</div>
-      <div class="strip-cell"><span>02</span>AUTOMATIONS</div>
-      <div class="strip-cell"><span>03</span>WEB DEVELOPMENT</div>
-      <div class="strip-cell"><span>04</span>DIGITAL MARKETING</div>
-    </section>
-
-    <!-- Services (Interactive Accordion Cards — Fine Acts inspo) -->
-    <section id="services" class="frame section-block">
-      <div class="section-header reveal">
-        <span class="mono-label">01 / CAPABILITIES — CLICK ANY CARD TO INSPECT</span>
-        <h2>WHAT I BUILD FOR CLIENTS</h2>
-      </div>
-
-      <div class="services-grid">
-        <article class="service-cell reveal" tabindex="0">
-          <div class="service-head">
-            <span class="cell-index">01.</span>
-            <span class="expand-icon">+</span>
-          </div>
-          <h3 data-scramble>AI ENGINEERING</h3>
-          <p>Local and cloud LLM workflows, intelligent assistants, and hybrid RAG pipelines built for privacy and real-world speed.</p>
-          <div class="service-extra">
-            <span>• Ollama &amp; Local LLM Controllers</span>
-            <span>• Custom Chatbots &amp; RAG Search</span>
-            <span>• Python ML &amp; Intent Routing</span>
-          </div>
-          <span class="cell-meta">PYTHON • OLLAMA • RAG</span>
-        </article>
-
-        <article class="service-cell reveal" tabindex="0">
-          <div class="service-head">
-            <span class="cell-index">02.</span>
-            <span class="expand-icon">+</span>
-          </div>
-          <h3 data-scramble>AUTOMATIONS</h3>
-          <p>Rule-based workflows, DM &amp; WhatsApp lead capture, and custom automation tools that remove repetitive manual work.</p>
-          <div class="service-extra">
-            <span>• WhatsApp &amp; IG Lead Routing</span>
-            <span>• Visual Workflow Builders</span>
-            <span>• API &amp; Webhook Triggers</span>
-          </div>
-          <span class="cell-meta">WORKFLOWS • TRIGGERS • APIS</span>
-        </article>
-
-        <article class="service-cell reveal" tabindex="0">
-          <div class="service-head">
-            <span class="cell-index">03.</span>
-            <span class="expand-icon">+</span>
-          </div>
-          <h3 data-scramble>WEB DEVELOPMENT</h3>
-          <p>Minimal, fast, editorial-grade websites, landing pages, and PWAs engineered to elevate brand trust and convert traffic.</p>
-          <div class="service-extra">
-            <span>• Custom Editorial &amp; Studio Sites</span>
-            <span>• Interactive UI &amp; Micro-Motion</span>
-            <span>• PWAs &amp; High-Speed Hosting</span>
-          </div>
-          <span class="cell-meta">HTML/CSS/JS • PWA • UI</span>
-        </article>
-
-        <article class="service-cell reveal" tabindex="0">
-          <div class="service-head">
-            <span class="cell-index">04.</span>
-            <span class="expand-icon">+</span>
-          </div>
-          <h3 data-scramble>DIGITAL MARKETING</h3>
-          <p>High-retention Reels, carousel systems, profile funnels, and SEO-driven messaging that turn attention into inquiries.</p>
-          <div class="service-extra">
-            <span>• Hook-Driven Reels &amp; Carousels</span>
-            <span>• Profile &amp; Bio Conversion Audits</span>
-            <span>• SEO &amp; Competitor Strategy</span>
-          </div>
-          <span class="cell-meta">REELS • SEO • FUNNELS</span>
-        </article>
+    <!-- Infinite Kinetic Marquee -->
+    <section class="marquee-wrap reveal" aria-hidden="true">
+      <div class="marquee-track">
+        <span>AI ENGINEERING ✦ WORKFLOW AUTOMATIONS ✦ WEBSITE DEVELOPMENT ✦ DIGITAL MARKETING ✦ LOCAL LLMS ✦ GROWTH REELS ✦&nbsp;</span>
+        <span>AI ENGINEERING ✦ WORKFLOW AUTOMATIONS ✦ WEBSITE DEVELOPMENT ✦ DIGITAL MARKETING ✦ LOCAL LLMS ✦ GROWTH REELS ✦&nbsp;</span>
       </div>
     </section>
 
-    <!-- Packages & Deliverables -->
-    <section id="packages" class="frame section-block">
-      <div class="section-header reveal">
-        <span class="mono-label">02 / PACKAGES &amp; DELIVERABLES</span>
-        <h2>CLEAR SCOPE. ZERO GUESSWORK.</h2>
-      </div>
-
-      <div class="packages-grid">
-        <article class="package-cell reveal">
-          <div class="package-top">
-            <span class="cell-index">PKG 01</span>
-            <span class="package-tag">MOST POPULAR</span>
-          </div>
-          <h3>WEBSITE BUILD</h3>
-          <p class="package-sub">For founders &amp; businesses ready to look sharp online and convert visitors.</p>
-          <ul class="package-list">
-            <li>Custom minimal dark/light design</li>
-            <li>Mobile-first responsive layout</li>
-            <li>1-tap WhatsApp &amp; email lead flow</li>
-            <li>SEO meta setup &amp; live deployment</li>
-          </ul>
-          <button type="button" class="btn-outline package-cta magnetic" data-select-service="Website Development">
-            <span>START WEBSITE</span>
-            <span>↗</span>
-          </button>
-        </article>
-
-        <article class="package-cell reveal">
-          <div class="package-top">
-            <span class="cell-index">PKG 02</span>
-            <span class="package-tag">CUSTOM SYSTEM</span>
-          </div>
-          <h3>AI &amp; AUTOMATION</h3>
-          <p class="package-sub">For teams looking to automate repetitive ops, DMs, or internal workflows.</p>
-          <ul class="package-list">
-            <li>Custom AI assistant / LLM pipeline</li>
-            <li>WhatsApp &amp; Instagram lead routing</li>
-            <li>Rule-based APIs &amp; task triggers</li>
-            <li>Clean handoff &amp; documentation</li>
-          </ul>
-          <button type="button" class="btn-outline package-cta magnetic" data-select-service="AI & Automation">
-            <span>BUILD AUTOMATION</span>
-            <span>↗</span>
-          </button>
-        </article>
-
-        <article class="package-cell reveal">
-          <div class="package-top">
-            <span class="cell-index">PKG 03</span>
-            <span class="package-tag">GROWTH ENGINE</span>
-          </div>
-          <h3>CONTENT &amp; REELS</h3>
-          <p class="package-sub">For brands that want consistent organic reach, saves, and profile inquiries.</p>
-          <ul class="package-list">
-            <li>Hook-driven Reels scripts &amp; edits</li>
-            <li>Carousel systems &amp; caption copy</li>
-            <li>Instagram profile &amp; bio optimization</li>
-            <li>Hashtag &amp; competitor strategy</li>
-          </ul>
-          <button type="button" class="btn-outline package-cta magnetic" data-select-service="Digital Marketing">
-            <span>GROW MY PAGE</span>
-            <span>↗</span>
-          </button>
-        </article>
-      </div>
-    </section>
-
-    <!-- Selected Work -->
-    <section id="work" class="frame section-block">
-      <div class="section-header work-header reveal">
-        <div>
-          <span class="mono-label">03 / SELECTED WORK</span>
-          <h2>GITHUB REPOS &amp; BUILDS</h2>
+    <!-- Bento Architecture + Profile Split -->
+    <section id="about" class="bento-split">
+      <div class="bento-card ide-bento reveal">
+        <div class="card-head">
+          <span class="mono-label">LIVE SYSTEM ARCHITECTURE</span>
+          <span class="accent-badge">INTERACTIVE</span>
         </div>
-
-        <div class="filters" role="tablist" aria-label="Filter projects">
-          <button class="filter-btn active" data-filter="all">ALL</button>
-          <button class="filter-btn" data-filter="ai">AI</button>
-          <button class="filter-btn" data-filter="automation">AUTOMATION</button>
-          <button class="filter-btn" data-filter="web">WEB &amp; APPS</button>
-        </div>
-      </div>
-
-      <div class="work-list" id="projectsGrid">
-        <article class="work-row reveal" data-category="ai">
-          <div class="work-num">01</div>
-          <div class="work-main">
-            <div class="work-title-line">
-              <h3 data-scramble>CogniCore</h3>
-              <span class="work-cat">AI &amp; LLMS / PYTHON</span>
-            </div>
-            <p>A 100% local, privacy-preserving cognitive controller for LLMs with Ollama, SQLite BLOBs, Softmax Intent Router, Hybrid BM25/Dense RRF, and feedback-rule learning.</p>
-          </div>
-          <a href="https://github.com/novaknightx/CogniCore" target="_blank" rel="noopener" class="work-link">
-            REPO ↗
-          </a>
-        </article>
-
-        <article class="work-row reveal" data-category="automation web">
-          <div class="work-num">02</div>
-          <div class="work-main">
-            <div class="work-title-line">
-              <h3 data-scramble>Shortcuts Studio</h3>
-              <span class="work-cat">AUTOMATION • PWA / JAVASCRIPT</span>
-            </div>
-            <p>Original visual workflow automation builder engineered as a Progressive Web App (PWA) with Capacitor Android support, inspired by mobile shortcut apps.</p>
-          </div>
-          <a href="https://github.com/novaknightx/shortcuts-studio" target="_blank" rel="noopener" class="work-link">
-            REPO ↗
-          </a>
-        </article>
-
-        <article class="work-row reveal" data-category="automation">
-          <div class="work-num">03</div>
-          <div class="work-main">
-            <div class="work-title-line">
-              <h3 data-scramble>Phone Automations</h3>
-              <span class="work-cat">ANDROID AUTOMATION / KOTLIN</span>
-            </div>
-            <p>Lightweight native Android rule-based automation app built with Jetpack Compose, Room, and WorkManager—designed for zero-polling background reliability.</p>
-          </div>
-          <a href="https://github.com/novaknightx/phone-automations" target="_blank" rel="noopener" class="work-link">
-            REPO ↗
-          </a>
-        </article>
-
-        <article class="work-row reveal" data-category="ai web">
-          <div class="work-num">04</div>
-          <div class="work-main">
-            <div class="work-title-line">
-              <h3 data-scramble>Mitra AI (CODE-STROM)</h3>
-              <span class="work-cat">HYPERLOCAL AI ASSISTANT</span>
-            </div>
-            <p>Hyperlocal AI assistant built to support farmers with crop price updates, weather forecasts, government scheme guidance, crop disease detection, and advisory.</p>
-          </div>
-          <a href="https://github.com/novaknightx/CODE-STROM" target="_blank" rel="noopener" class="work-link">
-            REPO ↗
-          </a>
-        </article>
-      </div>
-
-      <div class="work-footer reveal">
-        <span>MORE BUILDS &amp; EXPERIMENTS ON GITHUB</span>
-        <a href="https://github.com/novaknightx?tab=repositories" target="_blank" rel="noopener">
-          GITHUB.COM/NOVAKNIGHTX ↗
-        </a>
-      </div>
-    </section>
-
-    <!-- About & Interactive IDE / Stack Showcase (Content Architecture + Ethiack inspo) -->
-    <section id="about" class="frame about-grid">
-      <div class="about-left reveal">
-        <span class="mono-label">04 / PROFILE</span>
-        <h2>ENGINEER BY CODE.<br />MARKETER BY STRATEGY.</h2>
-        <p>
-          I'm <strong>Dude Aravind</strong>, a B.Tech undergrad and independent builder working across AI engineering, workflow automation, web development, and digital marketing.
-        </p>
-        <p>
-          Most developers ignore distribution, and most marketers can't build systems. I combine both—shipping clean digital products and the content funnels that bring them customers.
-        </p>
-
-        <div class="stack-table">
-          <div class="stack-row"><span>AI / ML</span><span>Python, Ollama, Local LLMs, RAG</span></div>
-          <div class="stack-row"><span>WEB</span><span>HTML5, CSS3, JavaScript, PWAs</span></div>
-          <div class="stack-row"><span>MOBILE / IOT</span><span>Kotlin, Jetpack Compose, ESP32</span></div>
-          <div class="stack-row"><span>GROWTH</span><span>Reels, Carousels, SEO, Lead Funnels</span></div>
-        </div>
-      </div>
-
-      <div class="about-right reveal">
-        <span class="mono-label">LIVE SYSTEM ARCHITECTURE</span>
 
         <div class="ide-box">
           <div class="ide-tabs" role="tablist">
@@ -377,14 +146,241 @@ def handle_query(prompt: str) -> str:
     return router.generate(prompt, context=ctx)</code></pre>
         </div>
       </div>
+
+      <div class="bento-card profile-bento reveal">
+        <span class="mono-label">ENGINEER + MARKETER</span>
+        <h2>Code Meets Distribution.</h2>
+        <p>
+          Most developers ignore growth, and most marketers can't build systems. I combine both—shipping clean digital products and the content funnels that bring them customers.
+        </p>
+
+        <div class="stack-pills">
+          <span>Python</span>
+          <span>Ollama / LLMs</span>
+          <span>HTML / CSS / JS</span>
+          <span>Kotlin</span>
+          <span>Automations</span>
+          <span>ESP32 / IoT</span>
+          <span>Reels &amp; SEO</span>
+          <span>Git &amp; GitHub</span>
+        </div>
+      </div>
     </section>
 
-    <!-- Contact -->
-    <section id="contact" class="frame contact-grid">
-      <div class="contact-left reveal">
-        <span class="mono-label">05 / INQUIRIES</span>
-        <h2>LET'S BUILD<br />SOMETHING SHARP.</h2>
-        <p>Need an AI workflow, a clean website, or a digital marketing system? Pick a service and send a direct brief.</p>
+    <!-- Capabilities Bento -->
+    <section id="services" class="section-block">
+      <div class="section-header reveal">
+        <div>
+          <span class="mono-label">01 / CAPABILITIES</span>
+          <h2>Click Any Card to Inspect</h2>
+        </div>
+      </div>
+
+      <div class="services-grid">
+        <article class="bento-card service-cell reveal" tabindex="0">
+          <div class="service-head">
+            <span class="cell-index">01</span>
+            <span class="expand-icon">+</span>
+          </div>
+          <h3 data-scramble>AI Engineering</h3>
+          <p>Local and cloud LLM workflows, intelligent assistants, and hybrid RAG pipelines built for speed.</p>
+          <div class="service-extra">
+            <span>• Ollama &amp; Local LLM Controllers</span>
+            <span>• Custom Chatbots &amp; RAG Search</span>
+            <span>• Python ML &amp; Intent Routing</span>
+          </div>
+          <span class="cell-meta">PYTHON • OLLAMA • RAG</span>
+        </article>
+
+        <article class="bento-card service-cell reveal" tabindex="0">
+          <div class="service-head">
+            <span class="cell-index">02</span>
+            <span class="expand-icon">+</span>
+          </div>
+          <h3 data-scramble>Automations</h3>
+          <p>Rule-based workflows, DM &amp; WhatsApp lead capture, and custom tools that remove manual work.</p>
+          <div class="service-extra">
+            <span>• WhatsApp &amp; IG Lead Routing</span>
+            <span>• Visual Workflow Builders</span>
+            <span>• API &amp; Webhook Triggers</span>
+          </div>
+          <span class="cell-meta">WORKFLOWS • TRIGGERS • APIS</span>
+        </article>
+
+        <article class="bento-card service-cell reveal" tabindex="0">
+          <div class="service-head">
+            <span class="cell-index">03</span>
+            <span class="expand-icon">+</span>
+          </div>
+          <h3 data-scramble>Web Development</h3>
+          <p>Minimal, fast, studio-grade websites, landing pages, and PWAs built to convert visitors.</p>
+          <div class="service-extra">
+            <span>• Custom Editorial &amp; Studio Sites</span>
+            <span>• Interactive UI &amp; Micro-Motion</span>
+            <span>• PWAs &amp; High-Speed Hosting</span>
+          </div>
+          <span class="cell-meta">HTML/CSS/JS • PWA • UI</span>
+        </article>
+
+        <article class="bento-card service-cell reveal" tabindex="0">
+          <div class="service-head">
+            <span class="cell-index">04</span>
+            <span class="expand-icon">+</span>
+          </div>
+          <h3 data-scramble>Digital Marketing</h3>
+          <p>Hook-driven Reels, carousel systems, profile funnels, and SEO messaging that drive inquiries.</p>
+          <div class="service-extra">
+            <span>• Hook-Driven Reels &amp; Carousels</span>
+            <span>• Profile &amp; Bio Conversion Audits</span>
+            <span>• SEO &amp; Competitor Strategy</span>
+          </div>
+          <span class="cell-meta">REELS • SEO • FUNNELS</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- Packages -->
+    <section id="packages" class="section-block">
+      <div class="section-header reveal">
+        <div>
+          <span class="mono-label">02 / PACKAGES</span>
+          <h2>Clear Scope. Zero Guesswork.</h2>
+        </div>
+      </div>
+
+      <div class="packages-grid">
+        <article class="bento-card package-cell reveal">
+          <div class="package-top">
+            <span class="cell-index">PKG 01</span>
+            <span class="package-tag">WEBSITE</span>
+          </div>
+          <h3>Website Build</h3>
+          <p class="package-sub">For founders &amp; businesses ready to look sharp online and convert visitors.</p>
+          <ul class="package-list">
+            <li>Custom minimal dark/light design</li>
+            <li>Mobile-first responsive layout</li>
+            <li>1-tap WhatsApp &amp; email lead flow</li>
+            <li>SEO meta setup &amp; live deployment</li>
+          </ul>
+          <button type="button" class="btn-outline package-cta magnetic" data-select-service="Website Development">
+            <span>START WEBSITE</span>
+            <span>↗</span>
+          </button>
+        </article>
+
+        <article class="bento-card package-cell package-featured reveal">
+          <div class="package-top">
+            <span class="cell-index">PKG 02</span>
+            <span class="package-tag accent-tag">MOST POPULAR</span>
+          </div>
+          <h3>AI &amp; Automation</h3>
+          <p class="package-sub">For teams looking to automate repetitive ops, DMs, or internal workflows.</p>
+          <ul class="package-list">
+            <li>Custom AI assistant / LLM pipeline</li>
+            <li>WhatsApp &amp; Instagram lead routing</li>
+            <li>Rule-based APIs &amp; task triggers</li>
+            <li>Clean handoff &amp; documentation</li>
+          </ul>
+          <button type="button" class="btn-solid package-cta magnetic" data-select-service="AI & Automation">
+            <span>BUILD AUTOMATION</span>
+            <span>↗</span>
+          </button>
+        </article>
+
+        <article class="bento-card package-cell reveal">
+          <div class="package-top">
+            <span class="cell-index">PKG 03</span>
+            <span class="package-tag">GROWTH</span>
+          </div>
+          <h3>Content &amp; Reels</h3>
+          <p class="package-sub">For brands that want consistent organic reach, saves, and profile inquiries.</p>
+          <ul class="package-list">
+            <li>Hook-driven Reels scripts &amp; edits</li>
+            <li>Carousel systems &amp; caption copy</li>
+            <li>Instagram profile &amp; bio optimization</li>
+            <li>Hashtag &amp; competitor strategy</li>
+          </ul>
+          <button type="button" class="btn-outline package-cta magnetic" data-select-service="Digital Marketing">
+            <span>GROW MY PAGE</span>
+            <span>↗</span>
+          </button>
+        </article>
+      </div>
+    </section>
+
+    <!-- Selected Work Bento -->
+    <section id="work" class="section-block">
+      <div class="section-header work-header reveal">
+        <div>
+          <span class="mono-label">03 / SELECTED WORK</span>
+          <h2>GitHub Repos &amp; Builds</h2>
+        </div>
+
+        <div class="filters" role="tablist" aria-label="Filter projects">
+          <button class="filter-btn active" data-filter="all">ALL</button>
+          <button class="filter-btn" data-filter="ai">AI</button>
+          <button class="filter-btn" data-filter="automation">AUTOMATION</button>
+          <button class="filter-btn" data-filter="web">WEB &amp; APPS</button>
+        </div>
+      </div>
+
+      <div class="work-grid" id="projectsGrid">
+        <article class="bento-card work-row reveal" data-category="ai">
+          <div class="work-meta-top">
+            <span class="work-num">01</span>
+            <span class="work-cat">AI &amp; LLMS / PYTHON</span>
+          </div>
+          <h3 data-scramble>CogniCore</h3>
+          <p>100% local, privacy-preserving cognitive controller for LLMs with Ollama, SQLite BLOBs, Softmax Intent Router, Hybrid BM25/Dense RRF, and feedback-rule learning.</p>
+          <a href="https://github.com/novaknightx/CogniCore" target="_blank" rel="noopener" class="work-link">
+            VIEW REPOSITORY ↗
+          </a>
+        </article>
+
+        <article class="bento-card work-row reveal" data-category="automation web">
+          <div class="work-meta-top">
+            <span class="work-num">02</span>
+            <span class="work-cat">AUTOMATION • PWA / JS</span>
+          </div>
+          <h3 data-scramble>Shortcuts Studio</h3>
+          <p>Original visual workflow automation builder engineered as a Progressive Web App (PWA) with Capacitor Android support, inspired by mobile shortcut apps.</p>
+          <a href="https://github.com/novaknightx/shortcuts-studio" target="_blank" rel="noopener" class="work-link">
+            VIEW REPOSITORY ↗
+          </a>
+        </article>
+
+        <article class="bento-card work-row reveal" data-category="automation">
+          <div class="work-meta-top">
+            <span class="work-num">03</span>
+            <span class="work-cat">ANDROID / KOTLIN</span>
+          </div>
+          <h3 data-scramble>Phone Automations</h3>
+          <p>Lightweight native Android rule-based automation app built with Jetpack Compose, Room, and WorkManager—designed for zero-polling background reliability.</p>
+          <a href="https://github.com/novaknightx/phone-automations" target="_blank" rel="noopener" class="work-link">
+            VIEW REPOSITORY ↗
+          </a>
+        </article>
+
+        <article class="bento-card work-row reveal" data-category="ai web">
+          <div class="work-meta-top">
+            <span class="work-num">04</span>
+            <span class="work-cat">HYPERLOCAL AI</span>
+          </div>
+          <h3 data-scramble>Mitra AI (CODE-STROM)</h3>
+          <p>Hyperlocal AI assistant built to support farmers with crop price updates, weather forecasts, government scheme guidance, crop disease detection, and advisory.</p>
+          <a href="https://github.com/novaknightx/CODE-STROM" target="_blank" rel="noopener" class="work-link">
+            VIEW REPOSITORY ↗
+          </a>
+        </article>
+      </div>
+    </section>
+
+    <!-- Contact Bento -->
+    <section id="contact" class="bento-split contact-section">
+      <div class="bento-card contact-left reveal">
+        <span class="mono-label">04 / INQUIRIES</span>
+        <h2>Let's Build Something Sharp.</h2>
+        <p>Need an AI workflow, a custom website, or a digital marketing system? Pick a service and send a direct brief.</p>
 
         <div class="contact-links">
           <a href="mailto:dudearavindsunny@gmail.com">
@@ -392,7 +388,7 @@ def handle_query(prompt: str) -> str:
             <span>dudearavindsunny@gmail.com ↗</span>
           </a>
           <a href="tel:+917287844929">
-            <span>PHONE / WHATSAPP</span>
+            <span>WHATSAPP / PHONE</span>
             <span>+91 72878 44929 ↗</span>
           </a>
           <a href="https://www.instagram.com/aravind.dnd/" target="_blank" rel="noopener">
@@ -406,7 +402,7 @@ def handle_query(prompt: str) -> str:
         </div>
       </div>
 
-      <form class="contact-right reveal" id="inquiryForm">
+      <form class="bento-card contact-right reveal" id="inquiryForm">
         <span class="mono-label">PROJECT BRIEF</span>
 
         <div class="chips" id="serviceChips">
@@ -438,24 +434,24 @@ def handle_query(prompt: str) -> str:
         </div>
       </form>
     </section>
-  </main>
 
-  <!-- Live Console.log Telemetry Strip (Ethiack inspo) -->
-  <div class="frame console-strip" aria-live="polite">
-    <span class="console-tag">CONSOLE.LOG</span>
-    <span id="consoleLog">[INIT] portfolio_v3 mounted · theme="dark" · press Ctrl+K for CLI</span>
-  </div>
-
-  <footer class="frame footer">
-    <span>&copy; 2026 DUDE ARAVIND</span>
-    <span class="footer-hint">PRESS <kbd>CTRL+K</kbd> FOR TERMINAL</span>
-    <div class="footer-socials">
-      <a href="https://github.com/novaknightx" target="_blank" rel="noopener">GITHUB</a>
-      <a href="https://www.linkedin.com/in/dude-aravind-6ba80134a" target="_blank" rel="noopener">LINKEDIN</a>
-      <a href="https://www.instagram.com/aravind.dnd/" target="_blank" rel="noopener">INSTAGRAM</a>
-      <a href="https://x.com/dudearavind4467" target="_blank" rel="noopener">X</a>
+    <!-- Console.log Strip -->
+    <div class="bento-card console-strip" aria-live="polite">
+      <span class="console-tag">CONSOLE.LOG</span>
+      <span id="consoleLog">[INIT] bento_studio mounted · theme="dark" · press Ctrl+K for CLI</span>
     </div>
-  </footer>
+
+    <footer class="footer">
+      <span>&copy; 2026 DUDE ARAVIND</span>
+      <span class="footer-hint">PRESS <kbd>CTRL+K</kbd> FOR TERMINAL</span>
+      <div class="footer-socials">
+        <a href="https://github.com/novaknightx" target="_blank" rel="noopener">GITHUB</a>
+        <a href="https://www.linkedin.com/in/dude-aravind-6ba80134a" target="_blank" rel="noopener">LINKEDIN</a>
+        <a href="https://www.instagram.com/aravind.dnd/" target="_blank" rel="noopener">INSTAGRAM</a>
+        <a href="https://x.com/dudearavind4467" target="_blank" rel="noopener">X</a>
+      </div>
+    </footer>
+  </main>
 
   <!-- Ctrl+K Command Palette & Live CLI -->
   <div class="cmd-backdrop" id="cmdBackdrop" aria-hidden="true">
