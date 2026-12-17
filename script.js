@@ -192,8 +192,8 @@ document.addEventListener('DOMContentLoaded', () => {
     if (mode === 'paper') {
       document.documentElement.setAttribute('data-theme', 'paper');
       if (themeLabel) themeLabel.textContent = 'DARK';
-      if (outfitIndicator) outfitIndicator.textContent = 'MODE: PAPER / BONE TEE';
-      logEvent('[THEME] mode="paper" · outfit="bone_minimal_tee"');
+      if (outfitIndicator) outfitIndicator.textContent = 'MODE: PAPER / DPL WHITE HOODIE';
+      logEvent('[THEME] mode="paper" · outfit="dpl_white_hoodie"');
     } else {
       document.documentElement.removeAttribute('data-theme');
       if (themeLabel) themeLabel.textContent = 'PAPER';
