@@ -119,7 +119,24 @@ document.addEventListener('DOMContentLoaded', () => {
     window.location.href = `mailto:dudearavindsunny@gmail.com?subject=${subject}&body=${body}`;
   });
 
-  // Theme and portrait cutouts now follow the viewer's device/OS theme automatically via CSS @media (prefers-color-scheme: light)
+  // Automatic Device / Phone Theme Detection (Dark <-> Light)
+  const lightSchemeQuery = window.matchMedia('(prefers-color-scheme: light)');
+
+  function applySystemTheme(isLight) {
+    if (isLight) {
+      document.documentElement.setAttribute('data-theme', 'paper');
+    } else {
+      document.documentElement.removeAttribute('data-theme');
+    }
+  }
+
+  applySystemTheme(lightSchemeQuery.matches);
+
+  if (typeof lightSchemeQuery.addEventListener === 'function') {
+    lightSchemeQuery.addEventListener('change', (e) => applySystemTheme(e.matches));
+  } else if (typeof lightSchemeQuery.addListener === 'function') {
+    lightSchemeQuery.addListener((e) => applySystemTheme(e.matches));
+  }
 
   // Character-Scramble Kinetic Text
   const scrambleChars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/_#';
