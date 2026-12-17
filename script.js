@@ -119,30 +119,7 @@ document.addEventListener('DOMContentLoaded', () => {
     window.location.href = `mailto:dudearavindsunny@gmail.com?subject=${subject}&body=${body}`;
   });
 
-  // Dark / Paper Theme Toggle (swaps Black & White DPL Hoodie cutouts)
-  const themeToggle = document.getElementById('themeToggle');
-  const themeLabel = document.getElementById('themeLabel');
-
-  function setTheme(mode) {
-    if (mode === 'paper') {
-      document.documentElement.setAttribute('data-theme', 'paper');
-      if (themeLabel) themeLabel.textContent = 'DARK';
-    } else {
-      document.documentElement.removeAttribute('data-theme');
-      if (themeLabel) themeLabel.textContent = 'PAPER';
-    }
-    try { localStorage.setItem('dude-theme', mode); } catch (_) {}
-  }
-
-  try {
-    const savedTheme = localStorage.getItem('dude-theme');
-    if (savedTheme === 'paper') setTheme('paper');
-  } catch (_) {}
-
-  themeToggle?.addEventListener('click', () => {
-    const isPaper = document.documentElement.getAttribute('data-theme') === 'paper';
-    setTheme(isPaper ? 'dark' : 'paper');
-  });
+  // Theme and portrait cutouts now follow the viewer's device/OS theme automatically via CSS @media (prefers-color-scheme: light)
 
   // Character-Scramble Kinetic Text
   const scrambleChars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/_#';
