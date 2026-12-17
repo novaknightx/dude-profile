@@ -1,19 +1,11 @@
 document.addEventListener('DOMContentLoaded', () => {
-  // Scroll progress bar
-  const scrollProgress = document.getElementById('scrollProgress');
-  window.addEventListener('scroll', () => {
-    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-    const scrolled = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
-    if (scrollProgress) scrollProgress.style.width = `${scrolled}%`;
-  }, { passive: true });
-
-  // Mobile menu toggle
+  // Mobile menu
   const menuToggle = document.getElementById('menuToggle');
   const navLinks = document.getElementById('navLinks');
   if (menuToggle && navLinks) {
     menuToggle.addEventListener('click', () => {
-      const isOpen = navLinks.classList.toggle('open');
-      menuToggle.setAttribute('aria-expanded', String(isOpen));
+      const open = navLinks.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(open));
     });
 
     navLinks.querySelectorAll('a').forEach(link => {
@@ -24,9 +16,9 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Project filter tabs
+  // Filter work rows
   const filterBtns = document.querySelectorAll('.filter-btn');
-  const projectCards = document.querySelectorAll('.project-card');
+  const workRows = document.querySelectorAll('.work-row');
 
   filterBtns.forEach(btn => {
     btn.addEventListener('click', () => {
@@ -34,18 +26,18 @@ document.addEventListener('DOMContentLoaded', () => {
       btn.classList.add('active');
       const filter = btn.dataset.filter;
 
-      projectCards.forEach(card => {
-        const categories = (card.dataset.category || '').split(' ');
+      workRows.forEach(row => {
+        const categories = (row.dataset.category || '').split(' ');
         if (filter === 'all' || categories.includes(filter)) {
-          card.classList.remove('hidden');
+          row.classList.remove('hidden');
         } else {
-          card.classList.add('hidden');
+          row.classList.add('hidden');
         }
       });
     });
   });
 
-  // Reveal on scroll
+  // Scroll reveal
   const revealEls = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window) {
     const observer = new IntersectionObserver((entries) => {
@@ -55,14 +47,14 @@ document.addEventListener('DOMContentLoaded', () => {
           observer.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.12 });
+    }, { threshold: 0.1 });
 
     revealEls.forEach(el => observer.observe(el));
   } else {
     revealEls.forEach(el => el.classList.add('visible'));
   }
 
-  // Interactive Inquiry Builder (WhatsApp + Email)
+  // Inquiry builder (WhatsApp + Email)
   const chips = document.querySelectorAll('#serviceChips .chip');
   let selectedService = 'Website Development';
 
