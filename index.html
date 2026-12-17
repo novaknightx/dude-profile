@@ -4,29 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Dude Aravind — AI Engineer &amp; Digital Marketer</title>
-  <meta name="description" content="Minimal portfolio of Dude Aravind — AI Engineer, Automation Builder, Web Developer, and Digital Marketer." />
+  <meta name="description" content="Dude Aravind — AI Engineer, Workflow Automation Builder, Web Developer, and Digital Marketer." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <canvas id="bgCanvas" class="bg-canvas" aria-hidden="true"></canvas>
-
-  <div class="ambient-circle" aria-hidden="true"></div>
-  <span class="crosshair ch-1" aria-hidden="true">+</span>
-  <span class="crosshair ch-2" aria-hidden="true">+</span>
-  <span class="crosshair ch-3" aria-hidden="true">+</span>
-
-  <div class="page-shell">
-    <!-- Hero Framed Window -->
-    <section class="hero-frame" id="top">
-      <div class="guide-lines" aria-hidden="true">
-        <span></span><span></span><span></span><span></span>
-      </div>
-
-      <!-- Minimal Header with DPL Orbital Logo -->
-      <header class="frame-header">
+  <div class="stage">
+    <!-- Part 1: Layered Poster Hero -->
+    <section class="poster-hero" id="top">
+      <header class="topbar">
         <a href="#top" class="dpl-orbit-logo" aria-label="DPL Home">
           <span class="orbit-ring orbit-1" aria-hidden="true"></span>
           <span class="orbit-ring orbit-2" aria-hidden="true"></span>
@@ -34,53 +22,53 @@
         </a>
 
         <nav class="nav" id="navLinks">
-          <a href="#top" class="active">HOME</a>
+          <a href="#work">WORK</a>
           <a href="#about">ABOUT</a>
-          <a href="#work">WORKS</a>
-          <a href="#packages">PACKAGES</a>
           <a href="#contact">CONTACT</a>
         </nav>
 
-        <div class="header-controls">
-          <button class="menu-btn" id="menuToggle" aria-label="Toggle menu" aria-expanded="false">
-            <span></span>
-            <span></span>
-          </button>
-        </div>
+        <button class="menu-btn" id="menuToggle" aria-label="Toggle menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+        </button>
       </header>
 
-      <!-- Hero Split Content -->
-      <div class="hero-body">
-        <div class="hero-copy reveal">
+      <div class="hero-stage" id="heroStage">
+        <!-- Oversized Layered Typography Behind Portrait -->
+        <div class="bg-wordmark" id="bgWordmark" aria-hidden="true">
+          <span>DUDE</span>
+          <span class="outline-word">ARAVIND</span>
+        </div>
+
+        <!-- Cursor Spotlight -->
+        <div class="stage-spotlight" id="stageSpotlight" aria-hidden="true"></div>
+
+        <!-- Left Editorial Copy -->
+        <div class="hero-copy">
           <h1 class="hero-title" data-scramble>
             ai engineer &amp;<br />
             digital marketer.
           </h1>
 
           <p class="hero-bio">
-            Hi, I'm Dude Aravind. I build intelligent AI systems, workflow automations, minimal websites, and growth content that bring real business results.
+            I'm Dude Aravind — building AI systems, workflow automations, minimal websites, and growth engines that convert.
           </p>
 
-          <a href="#work" class="see-works-btn magnetic">
+          <a href="#work" class="see-works-btn">
             <span class="btn-circle"></span>
             <span class="btn-label">SEE MY WORKS</span>
             <span class="btn-arrow">→</span>
           </a>
         </div>
 
-        <!-- Clean Floating Cutout over Soft Halo (No X) -->
-        <div class="hero-visual reveal" id="heroVisual">
-          <div class="soft-halo" aria-hidden="true"></div>
-
-          <div class="portrait-cutout-wrap" id="portraitWrap">
-            <img src="dude-dark-cutout.png" alt="Dude Aravind" class="portrait-img portrait-dark" />
-            <img src="dude-light-cutout.png" alt="Dude Aravind" class="portrait-img portrait-light" />
-          </div>
+        <!-- Anchored 3D-Tilting Portrait Cutout -->
+        <div class="portrait-anchor" id="portraitAnchor">
+          <img src="dude-dark-cutout.png" alt="Dude Aravind" class="portrait-img portrait-dark" />
+          <img src="dude-light-cutout.png" alt="Dude Aravind" class="portrait-img portrait-light" />
         </div>
       </div>
 
-      <!-- Clean Hero Footer Strip -->
-      <div class="hero-bottom">
+      <div class="hero-foot">
         <div class="social-slash">
           <a href="https://github.com/novaknightx" target="_blank" rel="noopener">GitHub</a>
           <span>/</span>
@@ -89,250 +77,97 @@
           <a href="https://www.linkedin.com/in/dude-aravind-6ba80134a" target="_blank" rel="noopener">LinkedIn</a>
         </div>
 
-        <a href="#services" class="scroll-down">
-          <span>SCROLL DOWN</span>
-          <span>↓</span>
-        </a>
+        <a href="#work" class="scroll-cue">SCROLL ↓</a>
       </div>
     </section>
 
-    <!-- Capabilities -->
-    <section id="services" class="section-frame">
-      <div class="section-top reveal">
-        <span class="mono-tag">01 / capabilities</span>
-        <h2>what i build.</h2>
-      </div>
+    <!-- Part 2: Disciplines & Selected Work (Clean Editorial Index) -->
+    <section id="work" class="editorial-section">
+      <div class="editorial-grid">
+        <div class="col-left" id="about">
+          <span class="eyebrow">01 / WHAT I DO</span>
+          <h2 class="section-heading">engineer by code.<br />marketer by strategy.</h2>
+          <p class="about-lead">
+            Most developers ignore distribution, and most marketers can't build systems. I combine both.
+          </p>
 
-      <div class="cap-grid">
-        <article class="cap-card reveal" tabindex="0">
-          <div class="cap-head">
-            <span class="cap-num">01</span>
-            <span class="expand-icon">+</span>
-          </div>
-          <h3 data-scramble>ai engineering.</h3>
-          <p>Local &amp; cloud LLM workflows, smart search, and custom assistants built for speed.</p>
-          <div class="cap-extra">
-            <span>• Local LLM Pipelines</span>
-            <span>• Custom Chatbots &amp; RAG</span>
-            <span>• Intelligent Routing</span>
-          </div>
-        </article>
-
-        <article class="cap-card reveal" tabindex="0">
-          <div class="cap-head">
-            <span class="cap-num">02</span>
-            <span class="expand-icon">+</span>
-          </div>
-          <h3 data-scramble>automations.</h3>
-          <p>Rule-based workflows, WhatsApp &amp; IG lead routing, and tools that save hours weekly.</p>
-          <div class="cap-extra">
-            <span>• WhatsApp &amp; IG Lead Capture</span>
-            <span>• Visual Workflow Builders</span>
-            <span>• API &amp; Webhook Triggers</span>
-          </div>
-        </article>
-
-        <article class="cap-card reveal" tabindex="0">
-          <div class="cap-head">
-            <span class="cap-num">03</span>
-            <span class="expand-icon">+</span>
-          </div>
-          <h3 data-scramble>web development.</h3>
-          <p>Minimal, high-contrast studio websites, landing pages, and PWAs crafted to convert.</p>
-          <div class="cap-extra">
-            <span>• Custom Minimal Studio Sites</span>
-            <span>• Interactive UI &amp; Motion</span>
-            <span>• Fast Responsive Builds</span>
-          </div>
-        </article>
-
-        <article class="cap-card reveal" tabindex="0">
-          <div class="cap-head">
-            <span class="cap-num">04</span>
-            <span class="expand-icon">+</span>
-          </div>
-          <h3 data-scramble>digital marketing.</h3>
-          <p>Hook-driven Reels, carousel systems, profile funnels, and SEO copy that drive leads.</p>
-          <div class="cap-extra">
-            <span>• Hook-Driven Reels &amp; Edits</span>
-            <span>• Profile &amp; Bio Optimization</span>
-            <span>• SEO &amp; Content Strategy</span>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- About (Clean Minimal, No Code Explanation Box) -->
-    <section id="about" class="section-frame about-split">
-      <div class="about-copy reveal">
-        <span class="mono-tag">02 / profile</span>
-        <h2>engineer by code.<br />marketer by strategy.</h2>
-        <p>
-          I'm <strong>Dude Aravind</strong>, an independent builder working across AI engineering, workflow automation, web development, and digital marketing.
-        </p>
-        <p>
-          Most developers ignore distribution, and most marketers can't build systems. I combine both—shipping clean digital products and the content funnels that bring them customers.
-        </p>
-      </div>
-
-      <div class="about-stack reveal">
-        <span class="mono-tag">core focus</span>
-        <div class="stack-pills">
-          <span>AI Systems</span>
-          <span>Workflow Automation</span>
-          <span>Web Development</span>
-          <span>Digital Marketing</span>
-          <span>Reels &amp; Content</span>
-          <span>SEO &amp; Funnels</span>
-          <span>Android / PWAs</span>
-          <span>Python &amp; JS</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- Selected Works -->
-    <section id="work" class="section-frame">
-      <div class="section-top work-top reveal">
-        <div>
-          <span class="mono-tag">03 / selected works</span>
-          <h2>projects &amp; builds.</h2>
-        </div>
-
-        <div class="filters" role="tablist" aria-label="Filter projects">
-          <button class="filter-btn active" data-filter="all">ALL</button>
-          <button class="filter-btn" data-filter="ai">AI</button>
-          <button class="filter-btn" data-filter="automation">AUTOMATION</button>
-          <button class="filter-btn" data-filter="web">WEB &amp; APPS</button>
-        </div>
-      </div>
-
-      <div class="works-list" id="projectsGrid">
-        <article class="work-item reveal" data-category="ai">
-          <span class="work-num">01</span>
-          <div class="work-info">
-            <h3 data-scramble>CogniCore</h3>
-            <p>100% local, privacy-preserving cognitive controller for LLMs with intent routing, hybrid memory retrieval, and feedback learning.</p>
-          </div>
-          <a href="https://github.com/novaknightx/CogniCore" target="_blank" rel="noopener" class="work-cta">REPO →</a>
-        </article>
-
-        <article class="work-item reveal" data-category="automation web">
-          <span class="work-num">02</span>
-          <div class="work-info">
-            <h3 data-scramble>Shortcuts Studio</h3>
-            <p>Visual workflow automation builder engineered as a Progressive Web App (PWA) with Capacitor Android support.</p>
-          </div>
-          <a href="https://github.com/novaknightx/shortcuts-studio" target="_blank" rel="noopener" class="work-cta">REPO →</a>
-        </article>
-
-        <article class="work-item reveal" data-category="automation">
-          <span class="work-num">03</span>
-          <div class="work-info">
-            <h3 data-scramble>Phone Automations</h3>
-            <p>Lightweight native Android rule-based automation app designed for reliable zero-polling background execution.</p>
-          </div>
-          <a href="https://github.com/novaknightx/phone-automations" target="_blank" rel="noopener" class="work-cta">REPO →</a>
-        </article>
-
-        <article class="work-item reveal" data-category="ai web">
-          <span class="work-num">04</span>
-          <div class="work-info">
-            <h3 data-scramble>Mitra AI</h3>
-            <p>Hyperlocal AI assistant supporting farmers with crop prices, weather forecasts, government schemes, and crop disease detection.</p>
-          </div>
-          <a href="https://github.com/novaknightx/CODE-STROM" target="_blank" rel="noopener" class="work-cta">REPO →</a>
-        </article>
-      </div>
-    </section>
-
-    <!-- Packages -->
-    <section id="packages" class="section-frame">
-      <div class="section-top reveal">
-        <span class="mono-tag">04 / packages</span>
-        <h2>clear scope.</h2>
-      </div>
-
-      <div class="pkg-grid">
-        <article class="pkg-card reveal">
-          <span class="cap-num">PKG 01</span>
-          <h3>website build.</h3>
-          <ul>
-            <li>Custom minimal dark/light design</li>
-            <li>Mobile-first responsive layout</li>
-            <li>1-tap WhatsApp &amp; email lead flow</li>
-            <li>SEO meta setup &amp; live deployment</li>
+          <ul class="discipline-list">
+            <li>
+              <strong>AI Engineering</strong>
+              <span>Local LLMs, RAG &amp; custom assistants</span>
+            </li>
+            <li>
+              <strong>Automations</strong>
+              <span>WhatsApp, IG &amp; workflow systems</span>
+            </li>
+            <li>
+              <strong>Web Development</strong>
+              <span>Minimal, fast &amp; interactive builds</span>
+            </li>
+            <li>
+              <strong>Digital Marketing</strong>
+              <span>Reels, SEO &amp; conversion funnels</span>
+            </li>
           </ul>
-          <button type="button" class="see-works-btn package-cta magnetic" data-select-service="Website Development">
-            <span class="btn-circle"></span>
-            <span class="btn-label">START WEBSITE</span>
-            <span class="btn-arrow">→</span>
-          </button>
-        </article>
+        </div>
 
-        <article class="pkg-card reveal">
-          <span class="cap-num">PKG 02</span>
-          <h3>ai &amp; automation.</h3>
-          <ul>
-            <li>Custom AI assistant / workflow</li>
-            <li>WhatsApp &amp; Instagram lead routing</li>
-            <li>Rule-based APIs &amp; task triggers</li>
-            <li>Clean handoff &amp; documentation</li>
-          </ul>
-          <button type="button" class="see-works-btn package-cta magnetic" data-select-service="AI & Automation">
-            <span class="btn-circle"></span>
-            <span class="btn-label">BUILD AUTOMATION</span>
-            <span class="btn-arrow">→</span>
-          </button>
-        </article>
+        <div class="col-right">
+          <span class="eyebrow">02 / SELECTED WORK</span>
+          <div class="work-index">
+            <a href="https://github.com/novaknightx/CogniCore" target="_blank" rel="noopener" class="index-row">
+              <span class="row-num">01</span>
+              <div class="row-body">
+                <h3 data-scramble>CogniCore</h3>
+                <p>100% local, privacy-preserving cognitive controller for LLMs with intent routing and hybrid memory.</p>
+              </div>
+              <span class="row-arrow">↗</span>
+            </a>
 
-        <article class="pkg-card reveal">
-          <span class="cap-num">PKG 03</span>
-          <h3>content &amp; reels.</h3>
-          <ul>
-            <li>Hook-driven Reels scripts &amp; edits</li>
-            <li>Carousel systems &amp; caption copy</li>
-            <li>Instagram profile &amp; bio optimization</li>
-            <li>Hashtag &amp; competitor strategy</li>
-          </ul>
-          <button type="button" class="see-works-btn package-cta magnetic" data-select-service="Digital Marketing">
-            <span class="btn-circle"></span>
-            <span class="btn-label">GROW MY PAGE</span>
-            <span class="btn-arrow">→</span>
-          </button>
-        </article>
+            <a href="https://github.com/novaknightx/shortcuts-studio" target="_blank" rel="noopener" class="index-row">
+              <span class="row-num">02</span>
+              <div class="row-body">
+                <h3 data-scramble>Shortcuts Studio</h3>
+                <p>Visual workflow automation builder engineered as a Progressive Web App with Capacitor Android support.</p>
+              </div>
+              <span class="row-arrow">↗</span>
+            </a>
+
+            <a href="https://github.com/novaknightx/phone-automations" target="_blank" rel="noopener" class="index-row">
+              <span class="row-num">03</span>
+              <div class="row-body">
+                <h3 data-scramble>Phone Automations</h3>
+                <p>Lightweight native Android rule-based automation app built for zero-polling background reliability.</p>
+              </div>
+              <span class="row-arrow">↗</span>
+            </a>
+
+            <a href="https://github.com/novaknightx/CODE-STROM" target="_blank" rel="noopener" class="index-row">
+              <span class="row-num">04</span>
+              <div class="row-body">
+                <h3 data-scramble>Mitra AI</h3>
+                <p>Hyperlocal AI assistant supporting farmers with crop prices, weather forecasts, and disease detection.</p>
+              </div>
+              <span class="row-arrow">↗</span>
+            </a>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- Contact -->
-    <section id="contact" class="section-frame contact-split">
-      <div class="contact-left reveal">
-        <span class="mono-tag">05 / inquiries</span>
-        <h2>let's build<br />something minimal.</h2>
-        <p>Pick a service and send a 1-tap brief directly to my WhatsApp or email.</p>
+    <!-- Part 3: Direct Contact & Signature Footer -->
+    <section id="contact" class="contact-section">
+      <span class="eyebrow">03 / CONTACT</span>
+      <h2 class="contact-headline">
+        got a project in mind?<br />
+        <a href="https://wa.me/917287844929?text=Hi%20Aravind%2C%20I%20checked%20your%20portfolio%20and%20want%20to%20discuss%20a%20project." target="_blank" rel="noopener" class="contact-cta">let's talk →</a>
+      </h2>
 
-        <div class="direct-list">
-          <a href="mailto:dudearavindsunny@gmail.com">dudearavindsunny@gmail.com →</a>
-          <a href="tel:+917287844929">+91 72878 44929 →</a>
-          <a href="https://www.instagram.com/aravind.dnd/" target="_blank" rel="noopener">@aravind.dnd →</a>
-        </div>
+      <div class="contact-bar">
+        <a href="mailto:dudearavindsunny@gmail.com">dudearavindsunny@gmail.com ↗</a>
+        <a href="tel:+917287844929">+91 72878 44929 ↗</a>
+        <a href="https://www.instagram.com/aravind.dnd/" target="_blank" rel="noopener">@aravind.dnd ↗</a>
+        <a href="https://github.com/novaknightx" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
-
-      <form class="contact-form reveal" id="inquiryForm">
-        <div class="chips" id="serviceChips">
-          <button type="button" class="chip active" data-service="Website Development">WEBSITE</button>
-          <button type="button" class="chip" data-service="AI & Automation">AI / AUTOMATION</button>
-          <button type="button" class="chip" data-service="Digital Marketing">MARKETING</button>
-          <button type="button" class="chip" data-service="Full Package">FULL PACKAGE</button>
-        </div>
-
-        <input type="text" id="clientName" placeholder="Your name or business" />
-        <textarea id="projectNote" rows="3" placeholder="What are we building?"></textarea>
-
-        <div class="form-actions">
-          <button type="submit" class="solid-btn magnetic">SEND ON WHATSAPP →</button>
-          <button type="button" id="emailBtn" class="outline-btn magnetic">SEND EMAIL →</button>
-        </div>
-      </form>
     </section>
 
     <footer class="site-footer">
