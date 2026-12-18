@@ -4,7 +4,6 @@ Personal portfolio website for Dude Aravind — AI Engineer, Automation Builder 
 
 **Live Demo:** https://novaknightx.github.io/dude-profile/
 
-![Portfolio Preview](./preview.png)
 
 ## Tech Stack
 - HTML5, CSS3, Vanilla JavaScript
